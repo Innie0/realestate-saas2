@@ -12,6 +12,8 @@ export default function CheckoutSuccessClient() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get('session_id');
   const [message, setMessage] = useState('Setting up your account…');
+  // Set when the trial was turned away because the card is prepaid
+  const [prepaidMessage, setPrepaidMessage] = useState('');
 
   useEffect(() => {
     document.title = 'Welcome - Oikaro';
@@ -40,6 +42,11 @@ export default function CheckoutSuccessClient() {
 
         if (res.status === 401) {
           router.replace(`/auth/login?redirect=${encodeURIComponent(`/checkout-success?session_id=${sessionId}`)}`);
+          return;
+        }
+
+        if (data.code === 'prepaid_trial') {
+          setPrepaidMessage(data.error);
           return;
         }
 
@@ -91,6 +98,34 @@ export default function CheckoutSuccessClient() {
       cancelled = true;
     };
   }, [sessionId, router]);
+
+  if (prepaidMessage) {
+    return (
+      <AuthPageShell>
+        <div className="mt-8">
+          <AuthFormCard>
+            <div className="px-2 py-4 text-center">
+              <p className="text-lg font-semibold text-mkt-foreground">Please use a different card</p>
+              <p className="mt-2 text-sm text-mkt-secondary">{prepaidMessage}</p>
+              <p className="mt-2 text-sm text-mkt-secondary">You haven&apos;t been charged, and your card has been removed.</p>
+              <a
+                href="/pricing#plans"
+                className="mt-6 inline-flex w-full items-center justify-center rounded-mkt-button bg-[#0668E1] py-3 text-sm font-medium text-white transition-colors hover:bg-[#0558c0]"
+              >
+                Try a different card
+              </a>
+              <p className="mt-4 text-xs text-mkt-secondary">
+                Questions? Email{' '}
+                <a href="mailto:support@oikaro.com" className="font-medium text-mkt-foreground hover:opacity-70">
+                  support@oikaro.com
+                </a>
+              </p>
+            </div>
+          </AuthFormCard>
+        </div>
+      </AuthPageShell>
+    );
+  }
 
   return (
     <AuthPageShell>

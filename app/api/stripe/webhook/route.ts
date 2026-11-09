@@ -6,6 +6,7 @@ import type Stripe from 'stripe';
 import { stripe } from '@/lib/stripe-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { subscriptionFieldsFromStripe } from '@/lib/stripe-billing-sync';
+import { cancelTrialIfPrepaid, NO_PLAN_FIELDS, wasRejectedForPrepaid } from '@/lib/stripe-prepaid-trial';
 import { sendTrialEndingReminder } from '@/lib/trial-reminder-email';
 
 async function findUserByCustomerId(supabase: ReturnType<typeof createAdminClient>, customerId: string) {
@@ -57,6 +58,15 @@ export async function POST(req: NextRequest) {
         };
 
         if (session.mode === 'subscription' && session.subscription) {
+          // Prepaid card on a free trial: trial cancelled, user goes back to no plan
+          if (await cancelTrialIfPrepaid(session.subscription as string)) {
+            const { error } = await supabase
+              .from('users')
+              .update({ stripe_customer_id: session.customer, ...NO_PLAN_FIELDS })
+              .eq('id', userId);
+            if (error) console.error('[Webhook] prepaid trial reset failed:', error.message);
+            break;
+          }
           const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
           Object.assign(updateData, subscriptionFieldsFromStripe(subscription));
         } else {
@@ -73,6 +83,12 @@ export async function POST(req: NextRequest) {
         const user = await findUserByCustomerId(supabase, subscription.customer as string);
         if (!user) break;
 
+        // A late 'trialing' update must not revive a trial already cancelled for a prepaid card
+        if (subscription.status === 'trialing') {
+          const latest = await stripe.subscriptions.retrieve(subscription.id);
+          if (wasRejectedForPrepaid(latest)) break;
+        }
+
         const { error } = await supabase
           .from('users')
           .update(subscriptionFieldsFromStripe(subscription))
@@ -85,6 +101,13 @@ export async function POST(req: NextRequest) {
         const subscription = event.data.object as Stripe.Subscription;
         const user = await findUserByCustomerId(supabase, subscription.customer as string);
         if (!user) break;
+
+        // Trial turned away for a prepaid card: they never had a plan, so they can try another card
+        if (wasRejectedForPrepaid(subscription)) {
+          const { error } = await supabase.from('users').update(NO_PLAN_FIELDS).eq('id', user.id);
+          if (error) console.error('[Webhook] prepaid trial reset failed:', error.message);
+          break;
+        }
 
         const { error } = await supabase
           .from('users')

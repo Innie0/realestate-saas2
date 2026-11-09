@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     const result = await verifyCheckoutSession(supabase, sessionId, user.id);
 
     if (!result.ok) {
-      return NextResponse.json({ error: result.error }, { status: result.status });
+      return NextResponse.json({ error: result.error, code: result.code }, { status: result.status });
     }
 
     return NextResponse.json({ success: true, subscription: result.subscription ?? null });

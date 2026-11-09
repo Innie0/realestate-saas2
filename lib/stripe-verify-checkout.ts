@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { stripe } from '@/lib/stripe-server';
 import { subscriptionFieldsFromStripe } from '@/lib/stripe-billing-sync';
+import { cancelTrialIfPrepaid, NO_PLAN_FIELDS, PREPAID_TRIAL_MESSAGE } from '@/lib/stripe-prepaid-trial';
 
 export type VerifyCheckoutResult =
   | { ok: true; subscription?: { value: number; currency: string; trial: boolean } }
-  | { ok: false; error: string; status: number };
+  | { ok: false; error: string; status: number; code?: 'prepaid_trial' };
 
 export async function verifyCheckoutSession(
   supabase: SupabaseClient,
@@ -29,6 +30,10 @@ export async function verifyCheckoutSession(
 
   if (session.mode === 'subscription' && session.subscription) {
     const sub = session.subscription as import('stripe').Stripe.Subscription;
+    if (session.status === 'complete' && (await cancelTrialIfPrepaid(sub))) {
+      await supabase.from('users').update({ stripe_customer_id: session.customer, ...NO_PLAN_FIELDS }).eq('id', userId);
+      return { ok: false, error: PREPAID_TRIAL_MESSAGE, status: 402, code: 'prepaid_trial' };
+    }
     Object.assign(updateData, subscriptionFieldsFromStripe(sub));
   } else {
     updateData.subscription_status = 'active';
