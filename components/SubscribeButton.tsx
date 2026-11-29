@@ -4,7 +4,7 @@
 
 'use client';
 
-import { STARTER_ANNUAL_PRICE_ID } from '@/lib/pricing';
+import { PLAN_PRICES, STARTER_ANNUAL_PRICE_ID } from '@/lib/pricing';
 
 import { useState } from 'react';
 import { CreditCard, Loader2 } from 'lucide-react';
@@ -31,6 +31,11 @@ export default function SubscribeButton({
   variant = 'primary',
 }: SubscribeButtonProps) {
   const [loading, setLoading] = useState(false);
+  // The label must match what Stripe will charge for this price
+  const priceLabel =
+    priceId && priceId === STARTER_ANNUAL_PRICE_ID
+      ? `$${PLAN_PRICES.starter.annual}/year`
+      : `$${PLAN_PRICES.starter.monthly}/month`;
   const [error, setError] = useState('');
 
   const handleSubscribe = async () => {
@@ -96,7 +101,7 @@ export default function SubscribeButton({
           ) : (
             <CreditCard className="h-4 w-4" />
           )}
-          {loading ? 'Processing...' : `Get ${planName} — $29/month`}
+          {loading ? 'Processing...' : `Get ${planName} — ${priceLabel}`}
         </button>
         {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
       </div>
@@ -107,7 +112,7 @@ export default function SubscribeButton({
     <div className={className}>
       <Button onClick={handleSubscribe} isLoading={loading} disabled={loading} className="w-full">
         <CreditCard className="w-4 h-4 mr-2" />
-        {loading ? 'Processing...' : `Get ${planName} — $29/month`}
+        {loading ? 'Processing...' : `Get ${planName} — ${priceLabel}`}
       </Button>
       {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
     </div>
