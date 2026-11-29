@@ -28,8 +28,11 @@ export default function UsageStatusPill({ className }: UsageStatusPillProps) {
   let label: string;
   if (trialDays !== null) {
     label = trialDays === 1 ? '1 day left in trial' : `${trialDays} days left in trial`;
+  } else if (plan === 'pro') {
+    // Comp / internal accounts: unlimited research, no subscription
+    label = 'Unlimited';
   } else if (status === 'active') {
-    label = plan === 'pro' ? 'Pro plan' : 'Starter plan';
+    label = 'Oikaro plan';
   } else {
     label = 'View plans';
   }
