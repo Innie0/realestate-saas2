@@ -4,7 +4,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  LogOut, Menu, X, ChevronsLeft, ChevronsRight, Search, ChevronDown, BarChart3,
+  LogOut, Menu, X, ChevronsLeft, ChevronsRight, Search, ChevronDown,
   Settings,
 } from 'lucide-react';
 import clsx from 'clsx';
@@ -33,8 +33,7 @@ const navGroups: NavGroup[] = [
   {
     label: 'Research',
     items: [
-      { name: 'Owner Lookup', href: '/dashboard/property-research', icon: Search },
-      { name: 'CMA / Comps', href: '/dashboard/property-research/cma', icon: BarChart3 },
+      { name: 'Property Research', href: '/dashboard/property-research', icon: Search },
     ],
   },
   {
@@ -191,10 +190,6 @@ export default function Sidebar() {
   };
 
   const isActive = (href: string) => {
-    // Owner Lookup covers /property-research and /property-research/subject; CMA has its own item.
-    if (href === '/dashboard/property-research') {
-      return pathname.startsWith(href) && !pathname.startsWith('/dashboard/property-research/cma');
-    }
     return pathname.startsWith(href);
   };
 
