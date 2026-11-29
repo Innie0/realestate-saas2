@@ -48,7 +48,9 @@ function SubjectPropertyContent() {
     }
   }, [fields, router, searchParams]);
 
-  const forceLookupRefresh = searchParams.get('auto') === '1' || !lookupData?.found;
+  // Never bypass the cache automatically: opening an address (new search or a recent
+  // search) reuses saved results for 7 days. Only the "Refresh live data" button spends a credit again.
+  const forceLookupRefresh = false;
 
   const addressLabel = fields ? formatAddressLabel(fields) : '';
 
