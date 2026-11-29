@@ -18,7 +18,7 @@ export default function LandingFooter() {
                     {SITE_NAME}
                   </Link>
                   <p className="mt-3 max-w-xs text-sm leading-[1.6] text-mkt-secondary">
-                    One workspace for listings, leads, clients, and transactions.
+                    Owner phone numbers, emails and comps for any address.
                   </p>
                 </>
               }
@@ -28,10 +28,10 @@ export default function LandingFooter() {
           <div className="flex flex-col items-start justify-center gap-6 rounded-[28px] border-2 border-dashed border-white/35 p-8 sm:p-10">
             <div>
               <p className="font-display text-2xl font-medium leading-[1.25] tracking-[-0.02em] text-white">
-                Ready to close faster with Oikaro?
+                Find your next listing's owner in seconds.
               </p>
               <p className="mt-3 text-sm leading-[1.6] text-white/70">
-                Start for free — 7 days on us, cancel anytime.
+                7 days free, cancel anytime. Then $29/month.
               </p>
             </div>
             <div className="flex w-full flex-col gap-3">

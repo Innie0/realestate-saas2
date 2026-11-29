@@ -40,6 +40,75 @@ const publicApiPrefixes = [
   '/api/calendar/outlook/callback',
 ];
 
+/*
+ * Relaunch scope: Oikaro is now owner lookup (property research + skip trace) and CMA only.
+ * Everything else stays in the codebase but is unreachable, so it can come back later.
+ */
+const ALLOWED_DASHBOARD_PREFIXES = [
+  '/dashboard/property-research',
+  '/dashboard/market-analysis',
+  '/dashboard/account',
+];
+const DASHBOARD_HOME = '/dashboard/property-research';
+
+/** Public pages for retired features (agent profiles, lead forms, booking, feature tours). */
+const HIDDEN_PUBLIC_PREFIXES = [
+  '/lead/',
+  '/open-house/',
+  '/agent/',
+  '/agents',
+  '/book/',
+  '/for-agents',
+  '/products',
+  '/integrations',
+];
+
+/** APIs for retired features: blocked so nobody can run up API bills through them. */
+const HIDDEN_API_PREFIXES = [
+  '/api/projects',
+  '/api/ads',
+  '/api/leads',
+  '/api/transactions',
+  '/api/calendar',
+  '/api/conversations',
+  '/api/ai',
+  '/api/tasks',
+  '/api/open-houses',
+  '/api/booking',
+  '/api/brand-kit',
+  '/api/sequence-templates',
+  '/api/clients',
+  '/api/reminders',
+  '/api/search',
+  '/api/dashboard',
+  '/api/agent-profile',
+  '/api/upload',
+  '/api/cron',
+  '/api/meta/callback',
+  // Pro is no longer sold; extra credits are bought from Plan & Credits instead.
+  '/api/stripe/upgrade',
+  '/api/stripe/setup-starter',
+];
+
+function isHiddenDashboardPath(pathname: string): boolean {
+  if (!pathname.startsWith('/dashboard')) return false;
+  return !ALLOWED_DASHBOARD_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+function isHiddenPublicPath(pathname: string): boolean {
+  return HIDDEN_PUBLIC_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`),
+  );
+}
+
+function isHiddenApi(pathname: string): boolean {
+  return HIDDEN_API_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 const SUBSCRIPTION_OK_COOKIE = 'oikaro_sub_ok';
 /** Skip repeated subscription DB lookups while session remains valid. */
 const SUBSCRIPTION_CACHE_SECONDS = 120;
@@ -68,6 +137,16 @@ function requiresSubscription(pathname: string): boolean {
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
+
+  if (isHiddenApi(pathname)) {
+    return NextResponse.json({ success: false, error: 'Not found' }, { status: 404 });
+  }
+  if (isHiddenPublicPath(pathname)) {
+    return NextResponse.redirect(new URL('/', req.url));
+  }
+  if (isHiddenDashboardPath(pathname)) {
+    return NextResponse.redirect(new URL(DASHBOARD_HOME, req.url));
+  }
 
   if (isPublicPath(pathname)) {
     return NextResponse.next();

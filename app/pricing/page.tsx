@@ -9,7 +9,6 @@ import MarketingSubpageHeader from '@/components/marketing/MarketingSubpageHeade
 import MarketingSubpageFooter from '@/components/marketing/MarketingSubpageFooter';
 import SubscribeButton from '@/components/SubscribeButton';
 import PricingFeatureList from '@/components/PricingFeatureList';
-import PricingComparisonTable from '@/components/PricingComparisonTable';
 import { supabase } from '@/lib/supabase';
 import { hasRealStripeSubscription, isAdminEmail } from '@/lib/subscription';
 import { mktEnterReveal } from '@/lib/marketing-design';
@@ -18,7 +17,11 @@ import {
   type BillingInterval,
   type PlanSlug,
   STARTER_PLAN_DESCRIPTION,
-  PRO_PLAN_DESCRIPTION,
+  PLAN_DISPLAY_NAME,
+  MONTHLY_RESEARCH_CREDITS,
+  TRIAL_RESEARCH_CREDITS,
+  CREDIT_PACK_SIZE,
+  CREDIT_PACK_PRICE,
   getAnnualSavings,
   getMonthlyEquivalent,
   getPlanDisplayPrice,
@@ -27,17 +30,12 @@ import {
   isAnyAnnualBillingAvailable,
 } from '@/lib/pricing';
 
+// Relaunch: a single plan.
 const PLANS: { slug: PlanSlug; name: string; description: string; popular: boolean }[] = [
   {
     slug: 'starter',
-    name: 'Starter',
+    name: PLAN_DISPLAY_NAME,
     description: STARTER_PLAN_DESCRIPTION,
-    popular: false,
-  },
-  {
-    slug: 'pro',
-    name: 'Pro',
-    description: PRO_PLAN_DESCRIPTION,
     popular: true,
   },
 ];
@@ -58,7 +56,7 @@ export default function PricingPage() {
   const [billingInterval, setBillingInterval] = useState<BillingInterval>(showAnnual ? 'annual' : 'monthly');
   // Phones: feature lists start folded so the price and button are on the first screen
   const [openFeatures, setOpenFeatures] = useState<Record<PlanSlug, boolean>>({ starter: false, pro: false });
-  // Phones: a bar with the trial button appears once the Pro card's own button scrolls away
+  // Phones: a bar with the trial button appears once the plan card's own button scrolls away
   const proButtonRef = useRef<HTMLDivElement>(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
 
@@ -141,16 +139,16 @@ export default function PricingPage() {
                 ) : (
                   <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-mkt-border bg-mkt-background px-3 py-1 text-xs font-medium text-mkt-secondary sm:mb-6 sm:px-4 sm:py-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
-                    7-day free trial on every plan
+                    7-day free trial
                   </span>
                 )}
                 <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.02em] text-mkt-foreground sm:text-5xl lg:text-6xl">
-                  {isAuthenticated ? 'Last step: start your free trial' : 'Choose your plan'}
+                  {isAuthenticated ? 'Last step: start your free trial' : 'One plan. Simple credits.'}
                 </h1>
                 <p className="mx-auto mt-3 max-w-xl text-[15px] leading-[1.55] text-mkt-secondary sm:mt-4 sm:text-lg">
                   {isAuthenticated
-                    ? 'Pick a plan to unlock everything. $0 today, nothing is charged for 7 days.'
-                    : "Start your free trial today. You won't be charged until the trial ends."}
+                    ? '$0 today, nothing is charged for 7 days.'
+                    : `Owner phone numbers, emails and comps for ${MONTHLY_RESEARCH_CREDITS} addresses a month. You won't be charged until the trial ends.`}
                 </p>
 
                 {!isAuthenticated && (
@@ -196,7 +194,7 @@ export default function PricingPage() {
 
           <section id="plans" className="scroll-mt-16 bg-white pb-28 pt-8 sm:scroll-mt-20 sm:pb-16 sm:pt-16 lg:py-20">
             <div className="mx-auto max-w-mkt-content px-5 sm:px-6 lg:px-8">
-              <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 md:grid-cols-2 md:items-start">
+              <div className="mx-auto grid max-w-md grid-cols-1 gap-6">
                 {PLANS.map((plan, i) => (
                   <motion.div
                     key={plan.slug}
@@ -209,7 +207,7 @@ export default function PricingPage() {
                       <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                         <span className="inline-flex items-center gap-1.5 rounded-mkt-button bg-[#0668E1] px-4 py-1 text-xs font-medium text-white">
                           <Sparkles className="h-3 w-3" />
-                          Most Popular
+                          Free for 7 days
                         </span>
                       </div>
                     )}
@@ -241,7 +239,7 @@ export default function PricingPage() {
                       )}
                     </div>
 
-                    <div className="mb-5 sm:mb-7" ref={plan.slug === 'pro' ? proButtonRef : undefined}>
+                    <div className="mb-5 sm:mb-7" ref={proButtonRef}>
                       <SubscribeButton
                         priceId={getStripePriceId(plan.slug, billingInterval)}
                         planName={plan.name}
@@ -279,8 +277,20 @@ export default function PricingPage() {
                 ))}
               </div>
 
-              <div id="compare" className="mx-auto mt-14 max-w-3xl scroll-mt-24">
-                <PricingComparisonTable />
+              <div id="compare" className="mx-auto mt-14 max-w-3xl scroll-mt-24 rounded-mkt-card border border-mkt-border bg-mkt-background p-6 sm:p-8">
+                <h2 className="text-lg font-medium text-mkt-foreground">How credits work</h2>
+                <ul className="mt-4 space-y-2 text-sm leading-[1.6] text-mkt-secondary">
+                  <li>
+                    <span className="font-medium text-mkt-foreground">1 credit = 1 owner lookup</span> (owner name, phone
+                    numbers, emails and property details) <span className="font-medium text-mkt-foreground">or 1 CMA report</span>.
+                  </li>
+                  <li>You get {MONTHLY_RESEARCH_CREDITS} credits every month. They reset on the 1st.</li>
+                  <li>
+                    Need more? Add {CREDIT_PACK_SIZE} credits for ${CREDIT_PACK_PRICE} anytime. Extra credits never expire.
+                  </li>
+                  <li>Looking up an address you already searched is free for a while, so re-opening results costs nothing.</li>
+                  <li>Your 7-day free trial includes {TRIAL_RESEARCH_CREDITS} credits to try it on real addresses.</li>
+                </ul>
               </div>
 
               {!isAuthenticated && (
@@ -311,15 +321,15 @@ export default function PricingPage() {
           >
             <div className="mb-2 flex items-baseline justify-between text-xs text-mkt-secondary">
               <span>
-                <span className="font-semibold text-mkt-foreground">Pro</span> · ${getMonthlyEquivalent('pro', billingInterval)}/month
+                <span className="font-semibold text-mkt-foreground">{PLAN_DISPLAY_NAME}</span> · ${getMonthlyEquivalent('starter', billingInterval)}/month
                 {billingInterval === 'annual' ? ', billed yearly' : ''}
               </span>
               <span>$0 due today</span>
             </div>
             <SubscribeButton
-              priceId={getStripePriceId('pro', billingInterval)}
-              planName="Pro"
-              planSlug="pro"
+              priceId={getStripePriceId('starter', billingInterval)}
+              planName={PLAN_DISPLAY_NAME}
+              planSlug="starter"
               tone="marketing"
               variant="primary"
               className="w-full"

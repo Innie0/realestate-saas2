@@ -1,4 +1,4 @@
-import { getStarterProComparisonAnswer } from '@/lib/pricing';
+import { getStarterProComparisonAnswer, TRIAL_RESEARCH_CREDITS } from '@/lib/pricing';
 
 export type MarketingFaqItem = {
   question: string;
@@ -7,42 +7,41 @@ export type MarketingFaqItem = {
 
 export const MARKETING_FAQ_ITEMS: MarketingFaqItem[] = [
   {
-    question: 'Is there a free trial?',
+    question: 'What do I get when I look up an address?',
     answer:
-      "Yes — every plan includes a 7-day free trial. You'll add a payment method at checkout, but you won't be charged until the trial ends. Cancel anytime before then from Account → Manage billing and you won't pay.",
+      "The owner's name from county records, their phone numbers (mobile and landline when available) and email addresses, plus property details like beds, baths, square footage, tax and sale history. Phone numbers come with Do Not Call flags where available.",
   },
   {
-    question: "What's the difference between Starter and Pro?",
+    question: 'How is this different from RPR?',
+    answer:
+      "RPR shows owner names and property data, but not owner phone numbers or emails. Agents usually export names from RPR and run them through a separate skip tracing service. Oikaro does both in one search, and adds a CMA on the same address.",
+  },
+  {
+    question: 'How much does it cost?',
     answer: getStarterProComparisonAnswer(),
   },
   {
-    question: 'How does Property Research work?',
-    answer:
-      'Enter a property address to pull owner information, contact details, listing status, and property records — then run a CMA with comparable sales and an estimated value. Results for the same address are cached for 7 days to save time. Starter includes 20 lookups and 5 CMA analyses per month; Pro is unlimited.',
+    question: 'Is there a free trial?',
+    answer: `Yes. Every account starts with a 7-day free trial that includes ${TRIAL_RESEARCH_CREDITS} credits so you can try it on real addresses. You add a card at checkout, but you aren't charged until the trial ends. Cancel anytime before then from Plan & Credits → Manage billing.`,
   },
   {
-    question: 'How does the AI listing tool work?',
+    question: 'Do repeat searches use credits?',
     answer:
-      'Create a listing project, add property details and photos, and Oikaro generates a professional description plus social captions in seconds. Choose from three tones and refine the length or focus until it\'s ready to publish. Starter includes 20 projects per month; Pro is unlimited.',
-  },
-  {
-    question: 'How do leads and follow-up work?',
-    answer:
-      'You get a personal lead capture link and QR code to share anywhere — bio, email signature, open house flyers. New leads land in your inbox with hot, warm, and cold scoring. You can add them to your CRM and turn on automated follow-up emails. Every plan includes a public agent profile page; open house QR sign-in and a self-booking link for showings are included on Pro.',
+      "No. Results for an address you've already looked up are saved for a while, so opening them again doesn't use another credit.",
   },
   {
     question: 'Can I cancel anytime?',
     answer:
-      "Yes — cancel anytime with no cancellation fee from Account → Manage billing. You'll keep access until the end of your current billing period (or trial). If you cancel during the free trial, you won't be charged.",
+      "Yes. Cancel anytime with no fee from Plan & Credits → Manage billing. You keep access until the end of your billing period. Extra credits you bought stay on your account.",
   },
   {
     question: 'Is my data secure?',
     answer:
-      'Yes. Your data is encrypted in transit and at rest, hosted on Supabase with row-level security. Payments are handled by Stripe — we never store card numbers. We don\'t sell your data. See our Privacy Policy for full details on third-party services like property data providers.',
+      "Yes. Your data is encrypted in transit and at rest, hosted on Supabase with row-level security. Payments are handled by Stripe; we never store card numbers. We don't sell your data.",
   },
   {
-    question: 'Does it work for commercial real estate?',
+    question: 'Can I call or text the numbers I find?',
     answer:
-      'AI listing projects work for residential, commercial, rentals, and land — the AI adapts to the property type you enter. Property Research and CMA are built primarily for residential markets; commercial coverage varies by location and available public records.',
+      "You're responsible for following Do Not Call and telemarketing rules (like the TCPA) in your state. Check the Do Not Call flags before cold calling, and don't send automated texts without consent.",
   },
 ];

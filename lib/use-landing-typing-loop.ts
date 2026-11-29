@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 
 export const LANDING_TYPING_EXAMPLES = [
-  'Generate a listing description for 456 Oak Ave',
-  'Run a CMA for 123 Maple St',
-  'Draft a follow-up email for Sarah Chen',
-  'Schedule a showing for tomorrow at 2pm',
+  '742 Oak Street, Austin, TX',
+  '18 Pine Court, Fresno, CA',
+  '123 Maple St, Columbus, OH',
+  '456 Lakeview Dr, Tampa, FL',
 ] as const;
 
 const TYPE_SPEED = 45;

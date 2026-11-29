@@ -66,6 +66,10 @@ export default function AccountPage() {
       setShowUpgradedBanner(true);
       window.history.replaceState({}, '', '/dashboard/account');
     }
+    if (typeof window !== 'undefined' && window.location.search.includes('credits=purchased')) {
+      setBillingMessage('Payment received. Your extra credits will show up within a minute.');
+      window.history.replaceState({}, '', '/dashboard/account');
+    }
   }, []);
 
   // Load user data on mount
@@ -271,11 +275,11 @@ export default function AccountPage() {
 
   const planName = adminCompAccess ? 'starter' : getPaidPlanName(subscriptionPlan);
   const planLabel = adminCompAccess
-    ? 'Starter (Admin access)'
+    ? 'Oikaro (Admin access)'
     : planName
       ? planName === 'pro'
-        ? `Pro (${getPlanDisplayPrice('pro', 'monthly')}/mo)`
-        : `Starter (${getPlanDisplayPrice('starter', 'monthly')}/mo)`
+        ? 'Oikaro Unlimited'
+        : `Oikaro (${getPlanDisplayPrice('starter', 'monthly')}/mo)`
       : 'No active plan';
   const statusLabel = adminCompAccess
     ? 'Comp access — no billing'
@@ -450,11 +454,7 @@ export default function AccountPage() {
                   Restore admin access
                 </Button>
               )}
-              {planName === 'starter' && (
-                <Link href="/dashboard/upgrade">
-                  <Button type="button">Upgrade to Pro</Button>
-                </Link>
-              )}
+
               {!planName && (
                 <Link href="/pricing">
                   <Button type="button">View plans</Button>
@@ -463,7 +463,7 @@ export default function AccountPage() {
             </div>
             <p className="text-xs text-gray-700 mt-4">
               {adminCompAccess
-                ? 'Your admin account uses Starter plan limits with no Stripe subscription required.'
+                ? 'Your admin account uses the standard credit limits with no Stripe subscription required.'
                 : 'Update payment method, view invoices, or cancel your subscription from the billing portal.'}
             </p>
           </Card>

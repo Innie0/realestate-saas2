@@ -3,6 +3,7 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
 import { stripe } from '@/lib/stripe-server';
 import { subscriptionFieldsFromStripe } from '@/lib/stripe-billing-sync';
 
@@ -49,7 +50,7 @@ export async function GET() {
     const subscription = await stripe.subscriptions.retrieve(subscriptionId);
     const fields = subscriptionFieldsFromStripe(subscription);
 
-    const { error: updateError } = await supabase.from('users').update(fields).eq('id', user.id);
+    const { error: updateError } = await createAdminClient().from('users').update(fields).eq('id', user.id);
     if (updateError) {
       console.warn('[sync-billing] DB update failed (run supabase-subscription-cancel-flag.sql):', updateError.message);
     }

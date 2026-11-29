@@ -64,9 +64,6 @@ export default function MarketingHeaderNav({
         {PRODUCT_PAGES_LIVE && (
           <ProductsMegaMenu inverted={inverted} onOpenChange={onProductsMenuChange} />
         )}
-        <Link href="/integrations" className={navLinkClass}>
-          Integrations
-        </Link>
         <Link href="/pricing" className={navLinkClass}>
           Pricing
         </Link>

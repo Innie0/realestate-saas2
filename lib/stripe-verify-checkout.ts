@@ -16,7 +16,7 @@ export async function verifyCheckoutSession(
     expand: ['subscription', 'line_items'],
   });
 
-  if (session.metadata?.user_id && session.metadata.user_id !== userId) {
+  if (session.metadata?.user_id !== userId) {
     return { ok: false, error: 'This checkout session does not belong to your account.', status: 403 };
   }
 
@@ -36,7 +36,8 @@ export async function verifyCheckoutSession(
     }
     Object.assign(updateData, subscriptionFieldsFromStripe(sub));
   } else {
-    updateData.subscription_status = 'active';
+    // One-time payments (credit packs) never change plan status; the webhook adds the credits.
+    return { ok: true };
   }
 
   const { error: updateError } = await supabase.from('users').update(updateData).eq('id', userId);

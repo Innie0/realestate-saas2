@@ -8,13 +8,12 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     'Oikaro',
-    'Oikaro',
     'oikaro.com',
-    'real estate agent tools',
-    'AI listing description generator',
-    'real estate CRM',
-    'real estate lead capture',
-    'real estate ads',
+    'property owner phone number lookup',
+    'skip tracing for real estate agents',
+    'find homeowner contact info',
+    'real estate CMA tool',
+    'comps for any address',
   ],
   alternates: {
     canonical: '/',

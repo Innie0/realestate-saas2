@@ -3,9 +3,10 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
 import { hasAppAccess, isAdminEmail, isFreePro } from '@/lib/subscription';
 import { stripe } from '@/lib/stripe-server';
-import { PRO_MONTHLY_PRICE_ID, STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
+import { STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
 import { NEW_SIGNUP_COOKIE } from '@/lib/meta-pixel';
 
 /** An account created in the last few minutes is a new Google sign-up, not a returning sign-in. */
@@ -19,9 +20,9 @@ function withSignupFlag(response: NextResponse, isNewAccount: boolean): NextResp
   return response;
 }
 
+// Only the single Oikaro plan is sold now.
 const PLAN_PRICE_IDS: Record<string, string> = {
   starter: STARTER_MONTHLY_PRICE_ID,
-  pro: PRO_MONTHLY_PRICE_ID,
 };
 
 export async function GET(request: Request) {
@@ -67,7 +68,7 @@ export async function GET(request: Request) {
             metadata: { supabase_user_id: user.id },
           });
           customerId = customer.id;
-          await supabase.from('users').update({ stripe_customer_id: customerId }).eq('id', user.id);
+          await createAdminClient().from('users').update({ stripe_customer_id: customerId }).eq('id', user.id);
         }
 
         const session = await stripe.checkout.sessions.create({

@@ -8,27 +8,21 @@ import LandingStaggerReveal from '@/components/home/LandingStaggerReveal';
 import MarketingButton from '@/components/marketing/MarketingButton';
 import {
   STARTER_PLAN_DESCRIPTION,
-  PRO_PLAN_DESCRIPTION,
+  PLAN_DISPLAY_NAME,
   PLAN_PRICES,
   getPlanDisplayPrice,
   getPricingFootnote,
   isAnyAnnualBillingAvailable,
 } from '@/lib/pricing';
 
+// Relaunch: a single plan.
 const PLANS = [
   {
-    name: 'Starter',
+    name: PLAN_DISPLAY_NAME,
     amount: PLAN_PRICES.starter.monthly,
     description: STARTER_PLAN_DESCRIPTION,
     plan: 'starter' as const,
     popular: false,
-  },
-  {
-    name: 'Pro',
-    amount: PLAN_PRICES.pro.monthly,
-    description: PRO_PLAN_DESCRIPTION,
-    plan: 'pro' as const,
-    popular: true,
   },
 ];
 
@@ -44,14 +38,14 @@ export default function LandingPricingSection() {
             data-reveal
             className="font-display mt-4 text-3xl font-extrabold tracking-[-0.04em] text-mkt-foreground sm:text-4xl"
           >
-            Simple, transparent pricing
+            One plan. Simple credits.
           </h2>
           <p data-reveal className="mt-4 text-base leading-[1.65] text-mkt-secondary">
-            7-day free trial on every plan. No setup fees. Cancel anytime.
+            1 credit = 1 owner lookup or 1 CMA. Need more? 10 extra credits for $10.
           </p>
         </LandingStaggerReveal>
 
-        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 md:grid-cols-2 md:items-start">
+        <div className="mx-auto grid max-w-md grid-cols-1 gap-6">
           {PLANS.map((plan) => (
             <HoverMotionCard
               key={plan.name}
@@ -108,7 +102,7 @@ export default function LandingPricingSection() {
             href="/pricing#compare"
             className="text-sm font-medium text-mkt-foreground transition-opacity hover:opacity-70"
           >
-            Compare all features
+            How credits work
           </Link>
           <p data-reveal className="mt-8 text-sm text-mkt-secondary">
             {getPricingFootnote()}

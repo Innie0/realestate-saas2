@@ -91,7 +91,7 @@ export function LandingResearchDemo() {
       {/* Floating settings panel — stacks below the card on mobile; overlaps
           the card's bottom-right corner from sm: up, where it clears the content. */}
       <div className="relative z-20 mt-4 w-full rounded-2xl border border-[#0668E1]/15 bg-white p-4 shadow-lg sm:absolute sm:bottom-5 sm:right-5 sm:mt-0 sm:w-44">
-        <p className="mb-3 text-xs font-medium text-black/80">AI Assistant</p>
+        <p className="mb-3 text-xs font-medium text-black/80">CMA settings</p>
         <p className="mb-2 text-[11px] text-black/40">Comps</p>
         <div className="flex flex-wrap gap-1.5">
           {COMP_FILTERS.map((filter, i) => (

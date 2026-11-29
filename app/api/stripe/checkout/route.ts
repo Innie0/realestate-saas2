@@ -5,7 +5,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase-server';
 import { stripe } from '@/lib/stripe-server';
-import { isValidCheckoutPriceId } from '@/lib/pricing';
+import { createAdminClient } from '@/lib/supabase-admin';
+import { CREDIT_PACK_SIZE, isCreditPackPriceId, isValidCheckoutPriceId } from '@/lib/pricing';
 
 /**
  * POST /api/stripe/checkout
@@ -33,7 +34,10 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { priceId, mode = 'subscription' } = body;
+    const { priceId } = body;
+    // Mode comes from the price, never from the browser.
+    const isCreditPack = isCreditPackPriceId(priceId);
+    const mode = isCreditPack ? 'payment' : 'subscription';
 
     if (!priceId) {
       return NextResponse.json(
@@ -42,7 +46,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!isValidCheckoutPriceId(priceId)) {
+    if (!isCreditPack && !isValidCheckoutPriceId(priceId)) {
       return NextResponse.json(
         { error: 'Invalid plan selected. Please refresh the pricing page and try again.' },
         { status: 400 }
@@ -72,6 +76,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (isCreditPack && !hasExistingSubscription) {
+      return NextResponse.json(
+        { error: 'Start your Oikaro plan before buying extra credits.' },
+        { status: 400 },
+      );
+    }
+
     if (mode === 'subscription' && hasExistingSubscription) {
       return NextResponse.json(
         {
@@ -95,8 +106,8 @@ export async function POST(req: NextRequest) {
       
       customerId = customer.id;
       
-      // Save customer ID to database
-      await supabase
+      // Save customer ID to database (billing columns are service-role only)
+      await createAdminClient()
         .from('users')
         .update({ stripe_customer_id: customerId })
         .eq('id', user.id);
@@ -112,11 +123,15 @@ export async function POST(req: NextRequest) {
         },
       ],
       mode: mode, // 'subscription' or 'payment'
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/pricing?canceled=true`,
-      metadata: {
-        user_id: user.id,
-      },
+      success_url: isCreditPack
+        ? `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/account?credits=purchased`
+        : `${process.env.NEXT_PUBLIC_APP_URL}/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: isCreditPack
+        ? `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/account`
+        : `${process.env.NEXT_PUBLIC_APP_URL}/pricing?canceled=true`,
+      metadata: isCreditPack
+        ? { user_id: user.id, kind: 'credit_pack', credits: String(CREDIT_PACK_SIZE) }
+        : { user_id: user.id },
       allow_promotion_codes: true,
       billing_address_collection: 'auto',
     };

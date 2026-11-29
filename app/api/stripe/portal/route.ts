@@ -3,6 +3,7 @@
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
 import { stripe } from '@/lib/stripe-server';
 
 export async function POST() {
@@ -32,7 +33,7 @@ export async function POST() {
         metadata: { supabase_user_id: user.id },
       });
       customerId = customer.id;
-      await supabase
+      await createAdminClient()
         .from('users')
         .update({ stripe_customer_id: customerId })
         .eq('id', user.id);

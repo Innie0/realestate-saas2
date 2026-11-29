@@ -54,10 +54,18 @@ function PropertyResearchLandingContent() {
   }, []);
 
   useEffect(() => {
-    const data = usageResponse?.data as Record<string, { current: number; limit: number }> | undefined;
-    if (!data) return;
-    if (data.property_lookups) setLookupUsage(data.property_lookups);
-    if (data.market_analyses) setCmaUsage(data.market_analyses);
+    const data = usageResponse?.data as
+      | Record<string, { current: number; limit: number; bonus?: number }>
+      | undefined;
+    const credits = data?.research_credits;
+    if (!credits) return;
+    // Lookups and CMA share one credit pool (monthly credits + purchased extras).
+    const pooled =
+      credits.limit === -1
+        ? { current: 0, limit: -1 }
+        : { current: credits.current, limit: credits.limit + (credits.bonus ?? 0) };
+    setLookupUsage(pooled);
+    setCmaUsage(pooled);
   }, [usageResponse]);
 
   const handleCommandBarSubmit = useCallback(

@@ -7,7 +7,6 @@ import {
   DashboardThemeProvider,
   useDashboardTheme,
 } from '@/components/providers/DashboardThemeProvider';
-import { CommandPaletteProvider } from '@/components/search/CommandPalette';
 
 function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const { theme } = useDashboardTheme();
@@ -37,10 +36,8 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
 /** Client shell so dashboard theme can toggle light/dark without affecting marketing pages. */
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
-    <CommandPaletteProvider>
-      <DashboardThemeProvider>
-        <DashboardShellInner>{children}</DashboardShellInner>
-      </DashboardThemeProvider>
-    </CommandPaletteProvider>
+    <DashboardThemeProvider>
+      <DashboardShellInner>{children}</DashboardShellInner>
+    </DashboardThemeProvider>
   );
 }

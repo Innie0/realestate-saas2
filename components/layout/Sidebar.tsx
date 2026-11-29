@@ -4,8 +4,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  LayoutDashboard, FolderKanban, Calendar, LogOut, Users, FileText,
-  Menu, X, ChevronsLeft, ChevronsRight, Search, Inbox, Sparkles, ChevronDown, Megaphone,
+  LogOut, Menu, X, ChevronsLeft, ChevronsRight, Search, ChevronDown, BarChart3,
   Settings,
 } from 'lucide-react';
 import clsx from 'clsx';
@@ -14,13 +13,10 @@ import { prefetchDashboardRoute } from '@/lib/dashboard-prefetch';
 import { useToast } from '@/components/providers/ToastProvider';
 import { useDashboardTheme } from '@/components/providers/DashboardThemeProvider';
 import ThemePillToggle from '@/components/ui/ThemePillToggle';
-import { useCommandPalette } from '@/components/search/CommandPalette';
 import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
-import { useApi } from '@/lib/swr';
 import { SITE_NAME } from '@/lib/site-config';
 
-const INBOX_COUNT_CACHE_KEY = 'sidebar-inbox-count';
 
 type NavItem = {
   name: string;
@@ -35,27 +31,16 @@ type NavGroup = {
 
 const navGroups: NavGroup[] = [
   {
-    label: 'Work',
+    label: 'Research',
     items: [
-      { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-      { name: 'Projects', href: '/dashboard/projects', icon: FolderKanban },
-      { name: 'Transactions', href: '/dashboard/transactions', icon: FileText },
+      { name: 'Owner Lookup', href: '/dashboard/property-research', icon: Search },
+      { name: 'CMA / Comps', href: '/dashboard/property-research/cma', icon: BarChart3 },
     ],
   },
   {
-    label: 'People',
+    label: 'Account',
     items: [
-      { name: 'Clients', href: '/dashboard/clients', icon: Users },
-      { name: 'Leads', href: '/dashboard/leads', icon: Inbox },
-    ],
-  },
-  {
-    label: 'Tools',
-    items: [
-      { name: 'Property Research', href: '/dashboard/property-research', icon: Search },
-      { name: 'Ads', href: '/dashboard/ads', icon: Megaphone },
-      { name: 'Calendar', href: '/dashboard/calendar', icon: Calendar },
-      { name: 'AI Assistant', href: '/dashboard/tasks', icon: Sparkles },
+      { name: 'Plan & Credits', href: '/dashboard/account', icon: Settings },
     ],
   },
 ];
@@ -126,7 +111,6 @@ export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const toast = useToast();
-  const { open: openCommandPalette } = useCommandPalette();
   const { preference, setPreference } = useDashboardTheme();
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [showSignOutModal, setShowSignOutModal] = useState(false);
@@ -143,31 +127,10 @@ export default function Sidebar() {
     bottom: number;
   } | null>(null);
 
-  // Cheap id+created_at-only fetch (see app/api/clients/lite) instead of the
-  // full leads-with-joins payload the Leads inbox page needs. Same URL as
-  // the dashboard home page's inbox-lead fetch so SWR de-dupes them into a
-  // single network request there instead of two separate ones. Seeded from
-  // localStorage so the badge shows the last-known count immediately on
-  // refresh instead of popping in once the network request resolves.
-  const [cachedInboxCount, setCachedInboxCount] = useState<number | null>(null);
-  const { data: inboxLeadsData } = useApi<{ id: string; created_at: string }[]>(
-    '/api/clients/lite?status=all&view=inbox',
-  );
-  const inboxLeadCount = inboxLeadsData?.length ?? cachedInboxCount ?? 0;
-
   useEffect(() => {
     const saved = localStorage.getItem('sidebar-collapsed');
     if (saved !== null) setIsCollapsed(saved === 'true');
-
-    const savedCount = localStorage.getItem(INBOX_COUNT_CACHE_KEY);
-    if (savedCount !== null) setCachedInboxCount(Number(savedCount));
   }, []);
-
-  useEffect(() => {
-    if (inboxLeadsData !== undefined) {
-      localStorage.setItem(INBOX_COUNT_CACHE_KEY, String(inboxLeadsData.length));
-    }
-  }, [inboxLeadsData]);
 
   useEffect(() => {
     (async () => {
@@ -228,7 +191,10 @@ export default function Sidebar() {
   };
 
   const isActive = (href: string) => {
-    if (href === '/dashboard') return pathname === '/dashboard';
+    // Owner Lookup covers /property-research and /property-research/subject; CMA has its own item.
+    if (href === '/dashboard/property-research') {
+      return pathname.startsWith(href) && !pathname.startsWith('/dashboard/property-research/cma');
+    }
     return pathname.startsWith(href);
   };
 
@@ -256,20 +222,12 @@ export default function Sidebar() {
   return (
     <>
       <div className="fixed left-0 right-0 top-0 z-50 flex h-16 items-center justify-between border-b border-border bg-[var(--canvas)] px-4 lg:hidden">
-        <Link href="/dashboard" className="flex items-center gap-2 min-h-0">
+        <Link href="/dashboard/property-research" className="flex items-center gap-2 min-h-0">
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[5px] bg-[var(--brand-mark)] text-[11px] font-bold text-white">
             {SITE_NAME.charAt(0)}
           </span>
           <span className="text-[13px] font-semibold tracking-tight text-foreground">{SITE_NAME}</span>
         </Link>
-        <button
-          type="button"
-          onClick={() => openCommandPalette()}
-          className="rounded-lg p-2 transition-colors hover:bg-muted lg:hidden"
-          aria-label="Search"
-        >
-          <Search className="size-5" />
-        </button>
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="rounded-lg p-2 transition-colors hover:bg-muted"
@@ -315,22 +273,6 @@ export default function Sidebar() {
 
         <div className="lg:hidden h-16 shrink-0" />
 
-        {!isCollapsed && (
-          <div className="hidden lg:block px-2.5 pt-2.5">
-            <button
-              type="button"
-              onClick={() => openCommandPalette()}
-              className="flex w-full items-center gap-2 rounded-[7px] border border-border bg-[var(--surface)] px-2.5 py-[6px] text-[12.5px] text-muted-foreground transition-colors hover:border-border hover:bg-muted/40"
-            >
-              <Search className="h-3 w-3 shrink-0" strokeWidth={2} />
-              <span className="flex-1 text-left">Search</span>
-              <span className="rounded border border-border bg-muted px-1 font-mono text-[10px] font-medium text-muted-foreground">
-                ⌘K
-              </span>
-            </button>
-          </div>
-        )}
-
         <nav
           className={clsx(
             'flex-1 overflow-y-auto overflow-x-hidden py-3.5',
@@ -353,7 +295,6 @@ export default function Sidebar() {
                     isCollapsed={isCollapsed}
                     onNavigate={closeMobile}
                     onPrefetch={(href) => prefetchDashboardRoute(href, router)}
-                    count={item.href === '/dashboard/leads' ? inboxLeadCount : undefined}
                   />
                 ))}
               </div>

@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
 import { verifyCheckoutSession } from '@/lib/stripe-verify-checkout';
 
 export async function POST(req: NextRequest) {
@@ -22,7 +23,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Session ID is required.' }, { status: 400 });
     }
 
-    const result = await verifyCheckoutSession(supabase, sessionId, user.id);
+    // Billing columns are only writable with the service role (see relaunch-credits.sql).
+    const result = await verifyCheckoutSession(createAdminClient(), sessionId, user.id);
 
     if (!result.ok) {
       return NextResponse.json({ error: result.error, code: result.code }, { status: result.status });

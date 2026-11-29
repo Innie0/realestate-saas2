@@ -337,18 +337,11 @@ export default function PropertyResearchCommandBar({
 
   const activeUsage = mode === 'cma' ? cmaUsage : lookupUsage;
   const creditsLeft = remainingCredits(activeUsage);
-  const creditsTitle =
-    mode === 'cma'
-      ? cmaUsage
-        ? cmaUsage.limit === -1
-          ? 'Unlimited CMA runs'
-          : `${Math.max(0, cmaUsage.limit - cmaUsage.current)} CMA runs left this month`
-        : 'CMA usage'
-      : lookupUsage
-        ? lookupUsage.limit === -1
-          ? 'Unlimited lookups'
-          : `${Math.max(0, lookupUsage.limit - lookupUsage.current)} lookups left this month`
-        : 'Lookup usage';
+  const creditsTitle = activeUsage
+    ? activeUsage.limit === -1
+      ? 'Unlimited research'
+      : `${Math.max(0, activeUsage.limit - activeUsage.current)} research credits left (1 per lookup or CMA)`
+    : 'Research credits';
 
   return (
     <div

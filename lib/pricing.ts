@@ -6,39 +6,46 @@
 export type PlanSlug = 'starter' | 'pro';
 export type BillingInterval = 'monthly' | 'annual';
 
+// Relaunch: one paid plan ("starter" internally, shown as the Oikaro plan). No hard-coded
+// fallbacks: old price IDs pointed at the retired $49/$99 plans.
 export const STARTER_MONTHLY_PRICE_ID =
-  process.env.NEXT_PUBLIC_STRIPE_STARTER_PRICE_ID || 'price_1Sw9B7Enz9g2d62xiHw3wYn5';
+  process.env.NEXT_PUBLIC_STRIPE_STARTER_PRICE_ID || '';
+/** Pro is no longer sold; kept so comp accounts and old records still resolve. */
 export const PRO_MONTHLY_PRICE_ID =
-  process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID || 'price_1Sw9MdEnz9g2d62xlyjilIoq';
+  process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID || '';
+/** One-time price for a pack of extra research credits. */
+export const CREDIT_PACK_PRICE_ID =
+  process.env.NEXT_PUBLIC_STRIPE_CREDIT_PACK_PRICE_ID || '';
 export const STARTER_ANNUAL_PRICE_ID =
   process.env.NEXT_PUBLIC_STRIPE_STARTER_ANNUAL_PRICE_ID || '';
 export const PRO_ANNUAL_PRICE_ID =
   process.env.NEXT_PUBLIC_STRIPE_PRO_ANNUAL_PRICE_ID || '';
 
 export const PLAN_PRICES = {
-  starter: { monthly: 49, annual: 490 },
+  starter: { monthly: 29, annual: 290 },
   pro: { monthly: 99, annual: 990 },
 } as const;
 
-export const STARTER_PLAN_DESCRIPTION = 'Perfect for active agents growing their business';
-export const PRO_PLAN_DESCRIPTION = 'Everything you need to scale your real estate business';
+/** Research credits: 1 credit = 1 owner lookup (with phone + email) or 1 CMA report. */
+export const MONTHLY_RESEARCH_CREDITS = 15;
+/** Credits during the 7-day free trial (kept low: every lookup is a paid API call). */
+export const TRIAL_RESEARCH_CREDITS = 3;
+export const CREDIT_PACK_SIZE = 10;
+export const CREDIT_PACK_PRICE = 10;
+
+export const PLAN_DISPLAY_NAME = 'Oikaro';
+export const STARTER_PLAN_DESCRIPTION =
+  'Owner phone numbers, emails and comps for any address in one search';
+export const PRO_PLAN_DESCRIPTION = 'Unlimited research (internal accounts only)';
 
 export const STARTER_FEATURES = [
   '7-day free trial',
-  '20 AI Listing Projects per Month',
-  '20 Property Research Lookups per Month',
-  '5 CMA / Market Analyses per Month',
-  '75 AI Assistant Messages per Month',
-  'Up to 50 Clients (total)',
-  '20 Transactions per Month',
-  'Client Manager (CRM)',
-  'Leads Inbox & Hot/Warm/Cold Scoring',
-  'Lead Capture Form & QR Code',
-  'Automated Lead Follow-Up Emails',
-  'Google Calendar & Task Manager',
-  'Transaction Checklists, Reminders & Documents',
-  'AI Listing Descriptions (3 Tones)',
-  'Email Support',
+  `${MONTHLY_RESEARCH_CREDITS} research credits per month`,
+  'Owner name, phone numbers & emails for any address',
+  'Property details, tax and sale history',
+  'CMA with comps, map and PDF report',
+  `Extra credits: ${CREDIT_PACK_SIZE} for $${CREDIT_PACK_PRICE}, never expire`,
+  'Cancel anytime',
 ] as const;
 
 export type PricingFeatureGroup = {
@@ -49,32 +56,27 @@ export type PricingFeatureGroup = {
 /** Compact grouped bullets for pricing cards */
 export const STARTER_FEATURE_GROUPS: PricingFeatureGroup[] = [
   {
-    title: 'Monthly limits',
+    title: 'Every month',
     items: [
-      '20 AI Listing Projects',
-      '20 Property Research Lookups',
-      '5 CMA / Market Analyses',
-      '75 AI Assistant Messages',
-      '20 Transactions · up to 50 Clients',
+      `${MONTHLY_RESEARCH_CREDITS} research credits`,
+      '1 credit = 1 owner lookup or 1 CMA report',
+      `Need more? ${CREDIT_PACK_SIZE} credits for $${CREDIT_PACK_PRICE}`,
     ],
   },
   {
-    title: 'Leads & CRM',
+    title: 'Owner lookup',
     items: [
-      'Leads Inbox & Hot/Warm/Cold Scoring',
-      'Lead Capture Form & QR Code',
-      'Public Agent Profile Page',
-      'Automated Follow-Up Emails',
-      'Client Manager (CRM)',
+      'Owner name from county records',
+      'Phone numbers & email addresses',
+      'Property details, tax & sale history',
     ],
   },
   {
-    title: 'Operations & AI',
+    title: 'CMA',
     items: [
-      'Google Calendar & Task Manager',
-      'Transaction Checklists & Documents',
-      'AI Listing Descriptions (3 Tones)',
-      'Email Support',
+      'Comparable sales with map',
+      'Suggested price range',
+      'Client-ready PDF report',
     ],
   },
 ];
@@ -122,11 +124,7 @@ export const PLAN_COMPARISON_ROWS = [
 ] as const;
 
 export function getPricingFootnote(): string {
-  const base = '7-day free trial · Cancel anytime';
-  if (isAnyAnnualBillingAvailable()) {
-    return `${base} · Starter ${formatPlanPrice(PLAN_PRICES.starter.annual)}/yr · Pro ${formatPlanPrice(PLAN_PRICES.pro.annual)}/yr (save 2 months)`;
-  }
-  return `${base} · Billed monthly after trial`;
+  return `7-day free trial (${TRIAL_RESEARCH_CREDITS} credits) · Cancel anytime · Billed monthly after trial`;
 }
 
 export const ALL_STARTER_PRICE_IDS = [
@@ -166,12 +164,12 @@ export function isAnyAnnualBillingAvailable(): boolean {
 
 /** All configured Stripe price IDs accepted at checkout. */
 export function getValidCheckoutPriceIds(): string[] {
-  return [
-    STARTER_MONTHLY_PRICE_ID,
-    PRO_MONTHLY_PRICE_ID,
-    STARTER_ANNUAL_PRICE_ID,
-    PRO_ANNUAL_PRICE_ID,
-  ].filter(Boolean);
+  // Only the single plan is sold now (Pro / annual stay out of checkout).
+  return [STARTER_MONTHLY_PRICE_ID].filter(Boolean);
+}
+
+export function isCreditPackPriceId(priceId: string | null | undefined): boolean {
+  return !!priceId && !!CREDIT_PACK_PRICE_ID && priceId === CREDIT_PACK_PRICE_ID;
 }
 
 export function isValidCheckoutPriceId(priceId: string | null | undefined): boolean {
@@ -222,14 +220,7 @@ export function getAnnualSavings(plan: PlanSlug): number {
   return monthlyTotal - PLAN_PRICES[plan].annual;
 }
 
-/** Marketing copy for Starter vs Pro (monthly + annual when configured). */
+/** Marketing copy for the single plan (used by FAQ / structured data). */
 export function getStarterProComparisonAnswer(): string {
-  const starterPrice = isAnyAnnualBillingAvailable()
-    ? `Starter (${getPlanDisplayPrice('starter', 'monthly')}/month or ${getPlanDisplayPrice('starter', 'annual')}/year)`
-    : `Starter (${getPlanDisplayPrice('starter', 'monthly')}/month)`;
-  const proPrice = isAnyAnnualBillingAvailable()
-    ? `Pro (${getPlanDisplayPrice('pro', 'monthly')}/month or ${getPlanDisplayPrice('pro', 'annual')}/year)`
-    : `Pro (${getPlanDisplayPrice('pro', 'monthly')}/month)`;
-
-  return `${starterPrice} includes 20 listing projects, 20 property research lookups, 5 CMA analyses, 75 AI messages, and 20 transactions per month, plus up to 50 clients total — with lead capture, a public agent profile page, CRM, leads inbox, automated follow-up emails, calendar, tasks, and transaction checklists. ${proPrice} includes everything in Starter with unlimited usage, plus open house QR sign-in, a self-booking link for showings, and priority support. Both plans include a 7-day free trial.`;
+  return `Oikaro is ${formatPlanPrice(PLAN_PRICES.starter.monthly)}/month and includes ${MONTHLY_RESEARCH_CREDITS} research credits every month. One credit runs one owner lookup (owner name, phone numbers and emails) or one CMA report. Need more? Add ${CREDIT_PACK_SIZE} credits for $${CREDIT_PACK_PRICE}; extra credits never expire. Every account starts with a 7-day free trial.`;
 }

@@ -27,10 +27,8 @@ export const FOOTER_COMPANY_LINKS = [
 ] as const;
 
 export const FOOTER_RESOURCES_LINKS = [
-  { href: '/for-agents', label: 'For agents' },
-  ...(PRODUCT_PAGES_LIVE ? [{ href: '/products', label: 'All products' }] : []),
-  { href: '/integrations', label: 'Integrations' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/contact', label: 'Support' },
 ];
 
 export const FOOTER_LEGAL_LINKS = [

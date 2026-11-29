@@ -1,12 +1,12 @@
-import Link from 'next/link';
 import clsx from 'clsx';
-import Button from '@/components/ui/Button';
+import BuyCreditsButton from '@/components/dashboard/BuyCreditsButton';
 import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface UsageItem {
   current: number;
   limit: number;
+  bonus?: number;
 }
 
 interface PlanUsagePanelProps {
@@ -16,20 +16,12 @@ interface PlanUsagePanelProps {
   layout?: 'full' | 'sidebar';
 }
 
-const USAGE_ROWS = [
-  { key: 'projects', label: 'Projects', period: '/mo' },
-  { key: 'property_lookups', label: 'Lookups', period: '/mo' },
-  { key: 'market_analyses', label: 'CMA', period: '/mo' },
-  { key: 'ai_messages', label: 'AI messages', period: '/mo' },
-  { key: 'clients', label: 'Clients', period: 'total' },
-  { key: 'transactions', label: 'Transactions', period: '/mo' },
-  { key: 'calendar_events', label: 'Events', period: '' },
-] as const;
+const USAGE_ROWS = [{ key: 'research_credits' }, { key: 'bonus_credits' }] as const;
 
 const usageGridClass = (layout: 'full' | 'sidebar') =>
   layout === 'sidebar'
     ? 'grid grid-cols-1 gap-3'
-    : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4';
+    : 'grid grid-cols-1 sm:grid-cols-2 gap-4';
 
 export function PlanUsagePanelSkeleton({ layout = 'full', className }: { layout?: 'full' | 'sidebar'; className?: string }) {
   return (
@@ -59,72 +51,70 @@ export function PlanUsagePanelSkeleton({ layout = 'full', className }: { layout?
 }
 
 export default function PlanUsagePanel({ usage, plan, className, layout = 'full' }: PlanUsagePanelProps) {
-  const rows = USAGE_ROWS.map((row) =>
-    row.key === 'property_lookups' && plan === 'pro'
-      ? { ...row, period: '' }
-      : row,
-  );
+  const credits = usage.research_credits;
+  const isUnlimited = !credits || credits.limit === -1;
+  const used = credits?.current ?? 0;
+  const included = credits?.limit ?? 0;
+  const bonus = credits?.bonus ?? 0;
+  const pct = isUnlimited || included === 0 ? 0 : Math.min((used / included) * 100, 100);
+  const monthlyLeft = Math.max(0, included - used);
+  const isOut = !isUnlimited && monthlyLeft === 0 && bonus === 0;
+  const isLow = !isUnlimited && !isOut && monthlyLeft + bonus <= 3;
 
   return (
     <div data-tour="plan-usage" className={clsx('self-start w-full', className)}>
       <Card className="p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <p className="text-label">
-            Plan usage · <span className="capitalize text-muted-foreground">{plan}</span>
-          </p>
-          {plan !== 'pro' && (
-            <Link href="/dashboard/upgrade">
-              <Button variant="outline" size="sm">
-                Upgrade
-              </Button>
-            </Link>
-          )}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <p className="text-label">Research credits</p>
+            <p className="text-caption text-muted-foreground mt-0.5">
+              1 credit = 1 owner lookup or 1 CMA report{plan === 'pro' ? '' : ' · resets on the 1st'}
+            </p>
+          </div>
+          {!isUnlimited && <BuyCreditsButton variant={isOut || isLow ? 'primary' : 'outline'} />}
         </div>
 
-        <div className={usageGridClass(layout)}>
-          {rows.map(({ key, label, period }) => {
-            const item = usage[key];
-            if (!item) return null;
-            const isUnlimited = item.limit === -1;
-            const pct = isUnlimited ? 0 : Math.min((item.current / item.limit) * 100, 100);
-            const isAtLimit = !isUnlimited && pct >= 100;
-            const isNearLimit = !isUnlimited && pct >= 80;
-
-            return (
-              <div key={key} className={layout === 'sidebar' ? 'min-w-0 flex items-center gap-3' : 'min-w-0'}>
-                <div className={layout === 'sidebar' ? 'flex-1 min-w-0' : ''}>
-                  <div className="flex items-baseline justify-between gap-1 mb-1">
-                    <span className="text-caption text-muted-foreground truncate">{label}</span>
-                    <span
-                      className={`text-caption tabular-nums shrink-0 ${
-                        isAtLimit
-                          ? 'text-red-600 font-medium'
-                          : isNearLimit
-                            ? 'text-amber-600 font-medium'
-                            : 'text-muted-foreground'
-                      }`}
-                    >
-                      {isUnlimited ? '∞' : `${item.current}/${item.limit}`}
-                      {period && !isUnlimited && (
-                        <span className="text-muted-foreground/70 font-normal"> {period}</span>
-                      )}
-                    </span>
-                  </div>
-                  {!isUnlimited && (
-                    <div className="h-1 bg-muted rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all ${
-                          isAtLimit ? 'bg-red-500' : isNearLimit ? 'bg-amber-500' : 'bg-brand-400'
-                        }`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  )}
-                </div>
+        {isUnlimited ? (
+          <p className="text-sm text-muted-foreground">Unlimited research on this account.</p>
+        ) : (
+          <div className={usageGridClass(layout)}>
+            <div className="min-w-0">
+              <div className="flex items-baseline justify-between gap-1 mb-1">
+                <span className="text-caption text-muted-foreground">This month</span>
+                <span
+                  className={`text-caption tabular-nums ${
+                    pct >= 100 ? 'text-red-600 font-medium' : pct >= 80 ? 'text-amber-600 font-medium' : 'text-muted-foreground'
+                  }`}
+                >
+                  {used}/{included} used
+                </span>
               </div>
-            );
-          })}
-        </div>
+              <div className="h-1 bg-muted rounded-full overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all ${
+                    pct >= 100 ? 'bg-red-500' : pct >= 80 ? 'bg-amber-500' : 'bg-brand-400'
+                  }`}
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-baseline justify-between gap-1 mb-1">
+                <span className="text-caption text-muted-foreground">Extra credits (never expire)</span>
+                <span className="text-caption tabular-nums text-muted-foreground">{bonus}</span>
+              </div>
+              <p className="text-caption text-muted-foreground/80">
+                Used after your monthly credits run out.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {isOut && (
+          <p className="mt-4 text-sm text-red-600">
+            You&apos;re out of credits. Buy more to keep researching, or wait until the 1st.
+          </p>
+        )}
       </Card>
     </div>
   );

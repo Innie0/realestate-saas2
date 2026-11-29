@@ -42,9 +42,9 @@ export default function LandingHeroFade() {
             )}
             style={{ fontSize: 'clamp(64px, 8.75vw, 112px)' }}
           >
-            Close faster.
+            Any address.
             <br />
-            Less admin.
+            The owner&apos;s number.
           </h1>
 
           <p
@@ -54,8 +54,8 @@ export default function LandingHeroFade() {
               !reduced && '[animation-delay:80ms]',
             )}
           >
-            Listings, leads and closings in one workspace. Ask in plain English — {SITE_NAME} does the
-            paperwork.
+            Type an address and {SITE_NAME} finds the owner, their phone numbers and email, plus comps
+            and a value range. One search, no exporting lists, no second tool.
           </p>
 
           <div
@@ -90,16 +90,16 @@ export default function LandingHeroFade() {
                   +
                 </span>
                 <span className="font-mkt-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6B6D76]">
-                  PROMPTS
+                  ADDRESS
                 </span>
                 <span className="ml-auto inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#0668E1] px-[18px] text-[14.5px] font-semibold text-white">
-                  Generate <span aria-hidden>↑</span>
+                  Find owner <span aria-hidden>↑</span>
                 </span>
               </div>
             </div>
 
             <p className="mt-5 text-[14px] text-white/70">
-              7 days free · No setup fees · Cancel anytime
+              7 days free · $29/month after · Cancel anytime
             </p>
           </div>
         </div>

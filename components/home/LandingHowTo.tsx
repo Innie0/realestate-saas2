@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { DraggableCardRow } from '@/components/home/DraggableCardRow';
-import { LandingAskDemo } from '@/components/home/LandingAskDemo';
+import { LandingCmaDemo } from '@/components/home/LandingCmaDemo';
+import { LandingReportDemo } from '@/components/home/LandingReportDemo';
 import { LandingResearchDemo } from '@/components/home/LandingResearchDemo';
-import { LandingScheduleDemo } from '@/components/home/LandingScheduleDemo';
 
 /** Each step's outer card shell is a solid brand-blue fill, with a distinct
  *  shade per card — header blue, then two progressively darker blues — so
@@ -32,23 +32,23 @@ const CARD_ACCENT = {
 const STEPS = [
   {
     n: '01',
-    title: 'Research the property',
-    body: 'Enter a property address and Oikaro pulls the owner, contact details, property specs, and a comps-based value estimate — everything you need before you pick up the phone.',
+    title: 'Type any address',
+    body: 'Oikaro pulls the owner from county records, then finds their phone numbers and email. No exporting lists from RPR, no second skip tracing tool.',
     Demo: LandingResearchDemo,
     accent: 'blue',
   },
   {
     n: '02',
-    title: 'Let AI handle the busywork',
-    body: "Ask in plain English and Oikaro drafts the follow-up, ready to send in seconds — no blank page, no starting from scratch.",
-    Demo: LandingAskDemo,
+    title: 'Price it with comps',
+    body: 'Run a CMA on the same address: recent comparable sales on a map, a suggested price range, and how confident the numbers are.',
+    Demo: LandingCmaDemo,
     accent: 'steel',
   },
   {
     n: '03',
-    title: 'Get it on the calendar',
-    body: "Book the showing and it's synced everywhere — no double-booking, no back-and-forth texts to lock a time.",
-    Demo: LandingScheduleDemo,
+    title: 'Call with something to say',
+    body: "Reach the owner directly, and send a clean PDF report with the comps. You're the agent who already did the homework.",
+    Demo: LandingReportDemo,
     accent: 'navy',
   },
 ] as const;
@@ -93,11 +93,11 @@ export default function LandingHowTo() {
           HOW TO
         </p>
         <h2 className="font-display mt-[34px] max-w-[24ch] text-[64px] font-extrabold leading-[1.04] tracking-[-0.048em] text-[#111111]">
-          Ask a question. Get it done. Move on.
+          One address. Everything you need to call.
         </h2>
         <p className="mt-[30px] max-w-[48ch] text-[19.5px] leading-[1.6] text-[#6B6D76]">
-          Property research, follow-ups, and scheduling — the stuff that used to take five tabs
-          and twenty minutes now happens in one place, in seconds.
+          Owner, phone, email, property details and comps. What used to mean RPR, a skip tracing
+          site and a spreadsheet now takes one search.
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export default function LandingHowTo() {
           Start free trial
         </Link>
         <span className="text-[14.5px] text-[#6B6D76]">
-          7 days free · No setup fees · Cancel anytime
+          7 days free · $29/month after · Cancel anytime
         </span>
       </div>
     </section>

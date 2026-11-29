@@ -53,6 +53,35 @@ export async function POST(req: NextRequest) {
           break;
         }
 
+        // Extra research credits (one-time payment): add them once, never touch plan status.
+        if (session.mode === 'payment' && session.metadata?.kind === 'credit_pack') {
+          if (session.payment_status !== 'paid') break;
+          const credits = Number(session.metadata.credits) || 0;
+          if (credits <= 0) break;
+          const { error: purchaseError } = await supabase
+            .from('credit_purchases')
+            .insert({ stripe_session_id: session.id, user_id: userId, credits });
+          if (purchaseError) {
+            // Duplicate delivery of the same checkout: credits were already added.
+            if (purchaseError.code !== '23505') {
+              console.error('[Webhook] credit purchase record failed:', purchaseError.message);
+              throw new Error('Could not record credit purchase');
+            }
+            break;
+          }
+          const { error: creditError } = await supabase.rpc('add_bonus_credits', {
+            p_user_id: userId,
+            p_credits: credits,
+          });
+          if (creditError) {
+            console.error('[Webhook] add_bonus_credits failed:', creditError.message);
+            // Let Stripe retry: remove the purchase row so the retry isn't skipped as a duplicate.
+            await supabase.from('credit_purchases').delete().eq('stripe_session_id', session.id);
+            throw new Error('Could not add credits');
+          }
+          break;
+        }
+
         const updateData: Record<string, unknown> = {
           stripe_customer_id: session.customer,
         };
@@ -69,8 +98,6 @@ export async function POST(req: NextRequest) {
           }
           const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
           Object.assign(updateData, subscriptionFieldsFromStripe(subscription));
-        } else {
-          updateData.subscription_status = 'active';
         }
 
         const { error } = await supabase.from('users').update(updateData).eq('id', userId);

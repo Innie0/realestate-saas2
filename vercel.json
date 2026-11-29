@@ -1,16 +1,3 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron/reminders",
-      "schedule": "0 */4 * * *"
-    },
-    {
-      "path": "/api/cron/emails",
-      "schedule": "*/15 * * * *"
-    },
-    {
-      "path": "/api/cron/sync-ad-performance",
-      "schedule": "0 6 * * *"
-    }
-  ]
+  "crons": []
 }

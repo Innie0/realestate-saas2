@@ -4,9 +4,8 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import LandingNav from '@/components/home/LandingNav';
 import LandingHeroFade from '@/components/home/LandingHeroFade';
-import LandingWhySwitcher from '@/components/home/LandingWhySwitcher';
 import LandingHowTo from '@/components/home/LandingHowTo';
-import LandingIntegrations from '@/components/home/LandingIntegrations';
+import LandingPricingSection from '@/components/home/LandingPricingSection';
 import LandingFAQSection from '@/components/home/LandingFAQSection';
 import LandingFooter from '@/components/home/LandingFooter';
 import { supabase } from '@/lib/supabase';
@@ -43,9 +42,8 @@ export default function HomePageClient() {
     <div className="marketing-root relative z-[1] min-h-screen overflow-x-hidden bg-white text-mkt-foreground">
       <LandingNav />
       <LandingHeroFade />
-      <LandingWhySwitcher />
       <LandingHowTo />
-      <LandingIntegrations />
+      <LandingPricingSection />
       <LandingFAQSection />
       <LandingFooter />
     </div>

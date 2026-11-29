@@ -1,9 +1,9 @@
 export const SITE_URL = 'https://www.oikaro.com';
 export const SITE_NAME = 'Oikaro';
 export const SITE_NAME_ALT = 'Oikaro';
-export const SITE_TAGLINE = 'AI-Powered Tools for Real Estate Agents';
+export const SITE_TAGLINE = 'Owner Phone Numbers & Comps for Any Address';
 export const SITE_DESCRIPTION =
-  'Oikaro helps real estate agents write listing descriptions with AI, manage clients, capture leads, track transactions, and schedule showings — all in one place.';
+  'Type any address and Oikaro finds the owner, their phone numbers and emails, plus property details and a CMA with comps. Built for real estate agents.';
 
 /** Public-facing domain without protocol (for ad previews, mock URLs). */
 export const SITE_DOMAIN = 'oikaro.com';
