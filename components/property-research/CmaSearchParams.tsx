@@ -36,8 +36,8 @@ function ParamPill({
       className={cn(
         'rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors',
         selected
-          ? 'border-gray-900 bg-gray-900 text-white'
-          : 'border-gray-200 bg-[var(--surface)] text-gray-700 hover:border-gray-300 hover:bg-gray-50',
+          ? 'border-brand-500 bg-brand-500 text-[var(--brand-foreground)]'
+          : 'border-border bg-[var(--surface)] text-muted-foreground hover:border-border hover:bg-muted/40',
       )}
     >
       {children}
@@ -88,10 +88,10 @@ export default function CmaSearchParams({
 }: CmaSearchParamsProps) {
   if (collapsed) {
     return (
-      <div className="flex items-start justify-between gap-2 rounded-[10px] border border-gray-150 bg-[var(--surface)] px-3 py-2.5">
+      <div className="flex items-start justify-between gap-2 rounded-[10px] border border-border bg-[var(--surface)] px-3 py-2.5">
         <div className="min-w-0">
-          <p className="text-[11px] font-mono uppercase tracking-[0.06em] text-gray-600">Search parameters</p>
-          <p className="mt-0.5 text-[12.5px] text-gray-800">
+          <p className="text-[11px] font-mono uppercase tracking-[0.06em] text-muted-foreground">Search parameters</p>
+          <p className="mt-0.5 text-[12.5px] text-foreground">
             {formatSearchParamsSummary(radius, yearsBack, propertyType)}
           </p>
         </div>
@@ -109,13 +109,13 @@ export default function CmaSearchParams({
   }
 
   return (
-    <div className={breezyLayout ? 'space-y-3 rounded-xl border border-gray-200/80 bg-[var(--surface)] p-3 dark:border-border' : 'space-y-4'}>
-      {!breezyLayout && <p className="text-[13px] font-semibold text-gray-900">Search parameters</p>}
+    <div className={breezyLayout ? 'space-y-3 rounded-xl border border-border bg-[var(--surface)] p-3 dark:border-border' : 'space-y-4'}>
+      {!breezyLayout && <p className="text-[13px] font-semibold text-foreground">Search parameters</p>}
 
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12.5px] text-gray-600">Radius</span>
-          <span className="text-[12.5px] font-medium text-gray-900">{radius} mi</span>
+          <span className="text-[12.5px] text-muted-foreground">Radius</span>
+          <span className="text-[12.5px] font-medium text-foreground">{radius} mi</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {RADIUS_OPTIONS.map((value) => (
@@ -128,8 +128,8 @@ export default function CmaSearchParams({
 
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12.5px] text-gray-600">Sold within</span>
-          <span className="text-[12.5px] font-medium text-gray-900">
+          <span className="text-[12.5px] text-muted-foreground">Sold within</span>
+          <span className="text-[12.5px] font-medium text-foreground">
             {Math.round(yearsBack * 12)} months
           </span>
         </div>
@@ -147,7 +147,7 @@ export default function CmaSearchParams({
       </div>
 
       <div className="space-y-2">
-        <span className="text-[12.5px] text-gray-600">Property type</span>
+        <span className="text-[12.5px] text-muted-foreground">Property type</span>
         <div className="flex flex-wrap gap-1.5">
           {PROPERTY_TYPE_CHIPS.map(({ value, label }) => (
             <ParamPill
@@ -161,10 +161,10 @@ export default function CmaSearchParams({
         </div>
       </div>
 
-      <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-gray-200 bg-[var(--surface)] px-3 py-2.5">
+      <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-border bg-[var(--surface)] px-3 py-2.5">
         <div>
-          <p className="text-[12.5px] font-medium text-gray-900">Include active listings</p>
-          <p className="text-[11px] text-gray-500">Use nearby list prices as market comps (Breezy-style)</p>
+          <p className="text-[12.5px] font-medium text-foreground">Include active listings</p>
+          <p className="text-[11px] text-muted-foreground">Use nearby list prices as market comps (Breezy-style)</p>
         </div>
         <button
           type="button"
@@ -173,7 +173,7 @@ export default function CmaSearchParams({
           onClick={() => onIncludeActiveListingsChange(!includeActiveListings)}
           className={cn(
             'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors',
-            includeActiveListings ? 'bg-gray-900' : 'bg-gray-300',
+            includeActiveListings ? 'bg-brand-500' : 'bg-muted-foreground/30',
           )}
         >
           <span

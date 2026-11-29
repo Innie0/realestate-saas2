@@ -61,16 +61,16 @@ export default function CmaPropertyDashboard({
   showSuggestedPrice = true,
 }: CmaPropertyDashboardProps) {
   return (
-    <div className="overflow-hidden rounded-[12px] border border-gray-200 bg-[var(--surface)] p-4 md:p-5">
+    <div className="overflow-hidden rounded-[12px] border border-border bg-[var(--surface)] p-4 md:p-5">
       <div className="flex flex-col gap-4">
         {showSuggestedPrice && suggestedPrice ? (
-          <div className="rounded-[10px] border border-gray-150 bg-gray-50/80 px-3 py-2.5">
-            <p className="text-[10px] font-mono uppercase tracking-[0.06em] text-gray-500">
+          <div className="rounded-[10px] border border-border bg-muted/40 px-3 py-2.5">
+            <p className="text-[10px] font-mono uppercase tracking-[0.06em] text-muted-foreground">
               Suggested list
             </p>
-            <p className="text-[22px] font-bold text-gray-900">{fmt(suggestedPrice, '$')}</p>
+            <p className="text-[22px] font-bold text-foreground">{fmt(suggestedPrice, '$')}</p>
             {priceLow && priceHigh && (
-              <p className="text-[11.5px] text-gray-600">
+              <p className="text-[11.5px] text-muted-foreground">
                 {fmt(priceLow, '$')} – {fmt(priceHigh, '$')} · {compCount} comp
                 {compCount !== 1 ? 's' : ''}
               </p>
@@ -79,40 +79,40 @@ export default function CmaPropertyDashboard({
         ) : null}
 
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-gray-500">
+          <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
             Property dashboard
           </p>
-          <h3 className="mt-1 text-[15px] font-semibold leading-snug text-gray-900">{address}</h3>
+          <h3 className="mt-1 text-[15px] font-semibold leading-snug text-foreground">{address}</h3>
           {subjectProfile?.ownerName && (
-            <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-gray-600">
+            <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
               <User className="h-3.5 w-3.5" />
               {subjectProfile.ownerName}
             </p>
           )}
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-gray-700">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-muted-foreground">
             <span className="inline-flex items-center gap-1">
-              <Bed className="h-3.5 w-3.5 text-gray-500" />
+              <Bed className="h-3.5 w-3.5 text-muted-foreground" />
               {subject.bedrooms ?? '—'} bd
             </span>
             <span className="inline-flex items-center gap-1">
-              <Bath className="h-3.5 w-3.5 text-gray-500" />
+              <Bath className="h-3.5 w-3.5 text-muted-foreground" />
               {subject.bathrooms ?? '—'} ba
             </span>
             <span className="inline-flex items-center gap-1">
-              <Ruler className="h-3.5 w-3.5 text-gray-500" />
+              <Ruler className="h-3.5 w-3.5 text-muted-foreground" />
               {subject.squareFootage
                 ? `${subject.squareFootage.toLocaleString()} sqft`
                 : '— sqft'}
             </span>
             {(subject.yearBuilt ?? subjectProfile?.yearBuilt) && (
               <span className="inline-flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5 text-gray-500" />
+                <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                 Built {subject.yearBuilt ?? subjectProfile?.yearBuilt}
               </span>
             )}
           </div>
           {(subjectProfile?.county || subjectProfile?.zoning) && (
-            <p className="mt-2 flex items-start gap-1.5 text-[11.5px] text-gray-600">
+            <p className="mt-2 flex items-start gap-1.5 text-[11.5px] text-muted-foreground">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               {[subjectProfile.county, subjectProfile.zoning && `Zoning ${subjectProfile.zoning}`]
                 .filter(Boolean)
@@ -161,12 +161,12 @@ function StatPill({
   value: string;
 }) {
   return (
-    <div className="rounded-[10px] border border-gray-150 bg-gray-50/80 px-2.5 py-2">
-      <p className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-gray-500">
+    <div className="rounded-[10px] border border-border bg-muted/40 px-2.5 py-2">
+      <p className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
         <Icon className="h-3 w-3" />
         {label}
       </p>
-      <p className="mt-0.5 text-[13px] font-semibold text-gray-900">{value}</p>
+      <p className="mt-0.5 text-[13px] font-semibold text-foreground">{value}</p>
     </div>
   );
 }

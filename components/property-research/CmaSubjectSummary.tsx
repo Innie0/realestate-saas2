@@ -7,7 +7,7 @@ import { CONDITION_OPTIONS, type ConditionLevel, type SubjectProperty } from '@/
 import type { SubjectEnrichmentMeta } from '@/components/property-research/CmaPanel';
 
 const inputClass =
-  'w-full bg-gray-50 border border-gray-200 rounded-[10px] px-3 py-2.5 text-gray-900 text-[13px] placeholder-gray-450 focus:outline-none focus:border-gray-400';
+  'w-full bg-muted/40 border border-border rounded-[10px] px-3 py-2.5 text-foreground text-[13px] placeholder:text-muted-foreground focus:outline-none focus:border-brand-400';
 
 function enrichmentLabel(source: SubjectEnrichmentMeta[keyof SubjectEnrichmentMeta] | undefined) {
   switch (source) {
@@ -28,7 +28,7 @@ function AutoDetectHint({ source }: { source: SubjectEnrichmentMeta[keyof Subjec
   const label = enrichmentLabel(source);
   if (!label) return null;
   return (
-    <span className="inline-flex items-center gap-1 text-[10.5px] text-gray-600 mt-0.5">
+    <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground mt-0.5">
       <Sparkles className="w-3 h-3" />
       Auto: {label}
     </span>
@@ -64,16 +64,16 @@ export default function CmaSubjectSummary({
   const [editing, setEditing] = useState(false);
 
   return (
-    <div data-tour="ma-subject" className="rounded-xl border border-gray-200/80 bg-gray-100/80 p-4 space-y-3 dark:border-border dark:bg-muted/40">
+    <div data-tour="ma-subject" className="rounded-xl border border-border bg-muted/40 p-4 space-y-3 dark:border-border dark:bg-muted/40">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[12px] font-medium text-gray-600 dark:text-muted-foreground">Subject property</p>
-          <p className="mt-1 text-[15px] font-semibold leading-snug text-gray-900 break-words dark:text-foreground">{address}</p>
+          <p className="text-[12px] font-medium text-muted-foreground dark:text-muted-foreground">Subject property</p>
+          <p className="mt-1 text-[15px] font-semibold leading-snug text-foreground break-words dark:text-foreground">{address}</p>
         </div>
         <button
           type="button"
           onClick={() => setEditing((v) => !v)}
-          className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-gray-200 bg-[var(--surface)] px-2.5 py-1.5 text-[12px] font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+          className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-border bg-[var(--surface)] px-2.5 py-1.5 text-[12px] font-medium text-muted-foreground hover:bg-muted/40 transition-colors"
         >
           <Pencil className="size-3.5" />
           {editing ? 'Done' : 'Edit'}
@@ -81,28 +81,28 @@ export default function CmaSubjectSummary({
       </div>
 
       {!editing && (
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-gray-700 dark:text-muted-foreground">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground dark:text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <Bed className="size-4 text-gray-500" />
+            <Bed className="size-4 text-muted-foreground" />
             {stat(subject.bedrooms)}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Bath className="size-4 text-gray-500" />
+            <Bath className="size-4 text-muted-foreground" />
             {stat(subject.bathrooms)}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Ruler className="size-4 text-gray-500" />
+            <Ruler className="size-4 text-muted-foreground" />
             {subject.squareFootage ? `${subject.squareFootage.toLocaleString()} ft²` : '—'}
           </span>
           {subject.lotSize ? (
             <span className="inline-flex items-center gap-1.5">
-              <LandPlot className="size-4 text-gray-500" />
+              <LandPlot className="size-4 text-muted-foreground" />
               {subject.lotSize.toLocaleString()} ft²
             </span>
           ) : null}
           {subject.yearBuilt ? (
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="size-4 text-gray-500" />
+              <Calendar className="size-4 text-muted-foreground" />
               {subject.yearBuilt}
             </span>
           ) : null}
@@ -110,13 +110,13 @@ export default function CmaSubjectSummary({
       )}
 
       {editing && (
-        <div className="space-y-3 border-t border-gray-150 pt-3">
+        <div className="space-y-3 border-t border-border pt-3">
           <div className="flex justify-end">
             <button
               type="button"
               onClick={onPrefill}
               disabled={prefilling || !canPrefill}
-              className="flex items-center gap-1.5 text-[12px] font-medium text-gray-600 hover:text-gray-900 disabled:opacity-50 transition-colors"
+              className="flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground hover:text-foreground disabled:opacity-50 transition-colors"
             >
               {prefilling ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
               Reload from county
@@ -124,7 +124,7 @@ export default function CmaSubjectSummary({
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-[12px] text-gray-600 mb-1">Beds</label>
+              <label className="block text-[12px] text-muted-foreground mb-1">Beds</label>
               <input
                 type="number"
                 min={0}
@@ -137,7 +137,7 @@ export default function CmaSubjectSummary({
               />
             </div>
             <div>
-              <label className="block text-[12px] text-gray-600 mb-1">Baths</label>
+              <label className="block text-[12px] text-muted-foreground mb-1">Baths</label>
               <input
                 type="number"
                 min={0}
@@ -151,7 +151,7 @@ export default function CmaSubjectSummary({
               />
             </div>
             <div>
-              <label className="block text-[12px] text-gray-600 mb-1">Sq Ft</label>
+              <label className="block text-[12px] text-muted-foreground mb-1">Sq Ft</label>
               <input
                 type="number"
                 min={0}
@@ -163,7 +163,7 @@ export default function CmaSubjectSummary({
               />
             </div>
             <div>
-              <label className="block text-[12px] text-gray-600 mb-1">Year Built</label>
+              <label className="block text-[12px] text-muted-foreground mb-1">Year Built</label>
               <input
                 type="number"
                 min={1800}
@@ -178,7 +178,7 @@ export default function CmaSubjectSummary({
           </div>
           <div className="grid grid-cols-1 gap-2">
             <div>
-              <label className="block text-[12px] text-gray-600 mb-1">Condition</label>
+              <label className="block text-[12px] text-muted-foreground mb-1">Condition</label>
               <Select
                 value={subject.condition}
                 onChange={(value) => onUpdateSubject('condition', value as ConditionLevel)}
@@ -191,7 +191,7 @@ export default function CmaSubjectSummary({
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[12px] text-gray-600 mb-1">Garage</label>
+                <label className="block text-[12px] text-muted-foreground mb-1">Garage</label>
                 <input
                   type="number"
                   min={0}
@@ -205,12 +205,12 @@ export default function CmaSubjectSummary({
                 )}
               </div>
               <div className="flex flex-col justify-end pb-1">
-                <label className="flex items-center gap-2 text-[12.5px] text-gray-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-[12.5px] text-muted-foreground cursor-pointer">
                   <input
                     type="checkbox"
                     checked={subject.hasPool}
                     onChange={(e) => onUpdateSubject('hasPool', e.target.checked)}
-                    className="rounded border-gray-300 text-brand-500 focus:ring-brand-500"
+                    className="rounded border-border text-brand-500 focus:ring-brand-500"
                   />
                   Has pool
                 </label>
@@ -220,7 +220,7 @@ export default function CmaSubjectSummary({
               </div>
             </div>
           </div>
-          <p className="text-[11.5px] text-gray-600 flex items-start gap-1.5">
+          <p className="text-[11.5px] text-muted-foreground flex items-start gap-1.5">
             <Info className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
             Verify pool, garage, and condition before sharing with a client.
           </p>

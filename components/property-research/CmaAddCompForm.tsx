@@ -63,10 +63,10 @@ export default function CmaAddCompForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[10px] border border-dashed border-gray-250 bg-gray-50/80 p-3.5"
+      className="rounded-[10px] border border-dashed border-border bg-muted/40 p-3.5"
     >
-      <p className="mb-2 text-[12.5px] font-medium text-gray-800">Add comp by address</p>
-      <p className="mb-2.5 text-[11.5px] text-gray-600">
+      <p className="mb-2 text-[12.5px] font-medium text-foreground">Add comp by address</p>
+      <p className="mb-2.5 text-[11.5px] text-muted-foreground">
         {fallbackMode
           ? 'Few strong comps were found nearby. If you know a closed sale that should count, paste the full address to pull it from listing records.'
           : 'Know a closed sale that should count? Paste the full address to pull it from listing records.'}
@@ -78,7 +78,7 @@ export default function CmaAddCompForm({
           onChange={(e) => setAddress(e.target.value)}
           placeholder="123 Oak St, Phoenix, AZ 85001"
           disabled={disabled || loading}
-          className="flex-1 rounded-[10px] border border-gray-200 bg-[var(--surface)] px-3 py-2 text-[13px] text-gray-900 placeholder:text-gray-450 focus:border-gray-400 focus:outline-none"
+          className="flex-1 rounded-[10px] border border-border bg-[var(--surface)] px-3 py-2 text-[13px] text-foreground placeholder:text-muted-foreground focus:border-brand-400 focus:outline-none"
         />
         <button
           type="submit"

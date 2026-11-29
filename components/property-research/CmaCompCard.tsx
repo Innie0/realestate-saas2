@@ -45,13 +45,13 @@ export default function CmaCompCard({
       className={`overflow-hidden rounded-[10px] border px-3 py-2.5 sm:px-4 sm:py-3 ${
         selectedForValuation
           ? 'border-blue-200 bg-blue-50/40'
-          : 'border-gray-150 bg-[var(--surface)]'
+          : 'border-border bg-[var(--surface)]'
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[13px] font-medium leading-snug text-gray-900">{comp.address}</p>
+            <p className="text-[13px] font-medium leading-snug text-foreground">{comp.address}</p>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                 matchPct >= 75
@@ -70,12 +70,12 @@ export default function CmaCompCard({
             )}
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-gray-700">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-muted-foreground">
               <input
                 type="checkbox"
                 checked={selectedForValuation}
                 onChange={onToggleValuation}
-                className="rounded border-gray-300 text-brand-500 focus:ring-brand-500"
+                className="rounded border-border text-brand-500 focus:ring-brand-500"
               />
               Use in valuation
             </label>
@@ -85,12 +85,12 @@ export default function CmaCompCard({
               </span>
             )}
             {comp.manuallyAdded && (
-              <span className="rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-medium text-gray-700">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
                 Added by you
               </span>
             )}
           </div>
-          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11.5px] text-gray-600">
+          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11.5px] text-muted-foreground">
             {comp.bedrooms !== null && <span>{comp.bedrooms} bd</span>}
             {comp.bathrooms !== null && <span>{comp.bathrooms} ba</span>}
             {comp.squareFootage !== null && (
@@ -112,14 +112,14 @@ export default function CmaCompCard({
         </div>
         <div className="flex shrink-0 items-start gap-1">
           <div className="text-right">
-            <p className="text-[13px] font-bold text-gray-900">
+            <p className="text-[13px] font-bold text-foreground">
               {fmt(comp.price, '$')}
               {isActive && (
                 <span className="ml-1 text-[10px] font-normal text-amber-700">list</span>
               )}
             </p>
             {conditionedAdj && (
-              <p className="text-[10.5px] text-gray-600">
+              <p className="text-[10.5px] text-muted-foreground">
                 At subject sqft {fmt(conditionedAdj, '$')}
               </p>
             )}
@@ -127,7 +127,7 @@ export default function CmaCompCard({
           <button
             type="button"
             onClick={onExclude}
-            className="p-1 text-gray-400 hover:text-rose-500"
+            className="p-1 text-muted-foreground hover:text-rose-500"
             aria-label="Remove comp"
           >
             <X className="h-3.5 w-3.5" />

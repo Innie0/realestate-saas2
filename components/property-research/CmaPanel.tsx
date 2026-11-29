@@ -60,7 +60,7 @@ import type { LookupResponse } from '@/components/property-research/OwnerContact
 const CmaCompsMap = dynamic(() => import('@/components/property-research/CmaCompsMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-[320px] w-full animate-pulse rounded-[10px] border border-gray-200 bg-gray-100" />
+    <div className="h-[320px] w-full animate-pulse rounded-[10px] border border-border bg-muted/40" />
   ),
 });
 
@@ -780,16 +780,16 @@ export function CmaPanel({
         type="button"
         onClick={() => setFiltersOpen((v) => !v)}
         aria-expanded={filtersOpen}
-        className="flex w-full items-center justify-between rounded-xl border border-gray-200 bg-[var(--surface)] px-4 py-3 text-[13px] font-medium text-gray-900 dark:border-border dark:text-foreground lg:hidden"
+        className="flex w-full items-center justify-between rounded-xl border border-border bg-[var(--surface)] px-4 py-3 text-[13px] font-medium text-foreground dark:border-border dark:text-foreground lg:hidden"
       >
         <span className="inline-flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-gray-500" />
+          <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
           Adjust filters
-          <span className="font-normal text-gray-500">
+          <span className="font-normal text-muted-foreground">
             · {radius} mi · {Math.round(yearsBack * 12)} mo{matchPreviewCount !== null ? ` · ${matchPreviewCount} matches` : ''}
           </span>
         </span>
-        <FiltersChevron className={`h-4 w-4 text-gray-500 transition-transform ${filtersOpen ? 'rotate-180' : ''}`} />
+        <FiltersChevron className={`h-4 w-4 text-muted-foreground transition-transform ${filtersOpen ? 'rotate-180' : ''}`} />
       </button>
       <div className={`${filtersOpen ? 'block' : 'hidden'} space-y-4 lg:block`}>
       <CmaSearchParams
@@ -832,7 +832,7 @@ export function CmaPanel({
       <button
         type="button"
         onClick={handleResetParams}
-        className="text-[13px] font-medium text-gray-600 underline-offset-2 transition-colors hover:text-gray-900 dark:text-muted-foreground dark:hover:text-foreground"
+        className="text-[13px] font-medium text-muted-foreground underline-offset-2 transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground"
       >
         Reset to default
       </button>
@@ -840,7 +840,7 @@ export function CmaPanel({
         type="button"
         onClick={() => runAnalysis(!!result)}
         disabled={loading || !street.trim() || !state}
-        className="inline-flex min-w-[148px] items-center justify-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-foreground dark:text-background dark:hover:opacity-90"
+        className="inline-flex min-w-[148px] items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-[13px] font-semibold text-[var(--brand-foreground)] transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? (
           <>
@@ -867,9 +867,9 @@ export function CmaPanel({
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[13px] font-semibold text-gray-900">Comparable sales</p>
+          <p className="text-[13px] font-semibold text-foreground">Comparable sales</p>
           {valuationCompsForConfidence.length > 0 && (
-            <p className="text-[11.5px] text-gray-500">
+            <p className="text-[11.5px] text-muted-foreground">
               {valuationCompsForConfidence.length} used in valuation
             </p>
           )}
@@ -891,7 +891,7 @@ export function CmaPanel({
         )}
 
         {activeComps.length === 0 ? (
-          <p className="text-[13px] text-gray-600">No comps available.</p>
+          <p className="text-[13px] text-muted-foreground">No comps available.</p>
         ) : (
           <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-0.5">
             {visibleCompEntries.map(({ comp, realIdx }) => {
@@ -914,7 +914,7 @@ export function CmaPanel({
               <button
                 type="button"
                 onClick={() => setShowAllComps((v) => !v)}
-                className="w-full rounded-[10px] border border-gray-200 py-2 text-[12.5px] text-gray-700 transition-colors hover:bg-gray-50"
+                className="w-full rounded-[10px] border border-border py-2 text-[12.5px] text-muted-foreground transition-colors hover:bg-muted/40"
               >
                 {showAllComps ? 'Show fewer' : `Show all ${activeComps.length} comps`}
               </button>
@@ -929,9 +929,9 @@ export function CmaPanel({
     if (!hasResults || !liveValuation || !result) return null;
 
     return (
-      <div className="space-y-3 border-t border-gray-150 pt-3">
+      <div className="space-y-3 border-t border-border pt-3">
         {result.isDemo && (
-          <div className="rounded-[10px] border border-gray-200 bg-gray-50 px-3 py-2.5 text-[12.5px] text-gray-600">
+          <div className="rounded-[10px] border border-border bg-muted/40 px-3 py-2.5 text-[12.5px] text-muted-foreground">
             Sample marketing CMA — fictional demo data.
           </div>
         )}
@@ -949,7 +949,7 @@ export function CmaPanel({
         )}
 
         {result.compSelectionNote && (
-          <p className="rounded-[10px] border border-blue-100 bg-blue-50/80 px-3 py-2 text-[12.5px] leading-relaxed text-gray-700">
+          <p className="rounded-[10px] border border-blue-100 bg-blue-50/80 px-3 py-2 text-[12.5px] leading-relaxed text-muted-foreground">
             {result.compSelectionNote}
           </p>
         )}
@@ -979,7 +979,7 @@ export function CmaPanel({
         />
 
         {result.compStats && (
-          <p className="text-[11.5px] text-gray-600">
+          <p className="text-[11.5px] text-muted-foreground">
             {result.compStats.fetched} fetched · {result.compStats.validSold} closed
             {(result.compStats.activeComps ?? 0) > 0
               ? ` · ${result.compStats.activeComps} active`
@@ -1003,21 +1003,21 @@ export function CmaPanel({
         )}
 
         {(result.excludedComps?.length ?? 0) > 0 && (
-          <div className="rounded-[10px] border border-gray-200 bg-[var(--surface)]">
+          <div className="rounded-[10px] border border-border bg-[var(--surface)]">
             <button
               type="button"
               onClick={() => setShowExcludedComps((v) => !v)}
-              className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[12.5px] font-medium text-gray-700 hover:bg-gray-50"
+              className="flex w-full items-center justify-between px-3 py-2.5 text-left text-[12.5px] font-medium text-muted-foreground hover:bg-muted/40"
             >
               <span>{result.excludedComps!.length} excluded sale{result.excludedComps!.length !== 1 ? 's' : ''}</span>
-              <span className="text-[11px] text-gray-500">{showExcludedComps ? 'Hide' : 'Show'}</span>
+              <span className="text-[11px] text-muted-foreground">{showExcludedComps ? 'Hide' : 'Show'}</span>
             </button>
             {showExcludedComps && (
-              <div className="max-h-36 space-y-2 overflow-y-auto border-t border-gray-150 px-3 py-2">
+              <div className="max-h-36 space-y-2 overflow-y-auto border-t border-border px-3 py-2">
                 {result.excludedComps!.map((row) => (
                   <div key={row.address} className="text-[11.5px]">
-                    <p className="font-medium text-gray-800">{row.address}</p>
-                    <p className="text-gray-600">{row.reason}</p>
+                    <p className="font-medium text-foreground">{row.address}</p>
+                    <p className="text-muted-foreground">{row.reason}</p>
                   </div>
                 ))}
               </div>
@@ -1026,15 +1026,15 @@ export function CmaPanel({
         )}
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-[10px] border border-gray-200 bg-[var(--surface)] px-3 py-2">
-            <p className="text-[10px] font-medium uppercase tracking-wide text-gray-500">AVM</p>
-            <p className="mt-0.5 text-[14px] font-semibold text-gray-900">
+          <div className="rounded-[10px] border border-border bg-[var(--surface)] px-3 py-2">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">AVM</p>
+            <p className="mt-0.5 text-[14px] font-semibold text-foreground">
               {result.avm?.estimatedValue ? fmt(result.avm.estimatedValue, '$') : '—'}
             </p>
           </div>
-          <div className="rounded-[10px] border border-gray-200 bg-[var(--surface)] px-3 py-2">
-            <p className="text-[10px] font-medium uppercase tracking-wide text-gray-500">Rent est.</p>
-            <p className="mt-0.5 text-[14px] font-semibold text-gray-900">
+          <div className="rounded-[10px] border border-border bg-[var(--surface)] px-3 py-2">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Rent est.</p>
+            <p className="mt-0.5 text-[14px] font-semibold text-foreground">
               {result.rentEstimate?.monthlyRent
                 ? `${fmt(result.rentEstimate.monthlyRent, '$')}/mo`
                 : '—'}
@@ -1043,11 +1043,11 @@ export function CmaPanel({
         </div>
 
         {result.summary && (
-          <div className="rounded-[10px] border border-gray-200 bg-[var(--surface)] px-3 py-2.5">
-            <p className="mb-1 text-[11px] font-medium uppercase tracking-wide text-gray-500">
+          <div className="rounded-[10px] border border-border bg-[var(--surface)] px-3 py-2.5">
+            <p className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
               Market summary
             </p>
-            <p className="text-[12.5px] leading-relaxed text-gray-600">{result.summary}</p>
+            <p className="text-[12.5px] leading-relaxed text-muted-foreground">{result.summary}</p>
           </div>
         )}
       </div>
@@ -1058,32 +1058,32 @@ export function CmaPanel({
     if (!hasResults || !liveValuation || !result) return null;
 
     return (
-      <div className="rounded-xl border border-gray-200 bg-[var(--surface)] p-4 dark:border-border">
+      <div className="rounded-xl border border-border bg-[var(--surface)] p-4 dark:border-border">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500">Suggested list price</p>
+            <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Suggested list price</p>
             {liveValuation.suggestedPrice ? (
               <>
-                <p className="text-[24px] font-bold leading-tight text-gray-900 dark:text-foreground">
+                <p className="text-[24px] font-bold leading-tight text-foreground dark:text-foreground">
                   {fmt(liveValuation.suggestedPrice, '$')}
                   {liveConfidence.thinMarket && (
                     <span className="ml-2 text-[13px] font-normal text-amber-700">estimate</span>
                   )}
                 </p>
-                <p className="text-[12.5px] text-gray-600 dark:text-muted-foreground">
+                <p className="text-[12.5px] text-muted-foreground dark:text-muted-foreground">
                   {fmt(liveValuation.priceLow, '$')} – {fmt(liveValuation.priceHigh, '$')} ·{' '}
                   {liveValuation.compCount} comp{liveValuation.compCount !== 1 ? 's' : ''}
                 </p>
               </>
             ) : (
-              <p className="text-[13px] text-gray-600">Not enough comps — widen search settings.</p>
+              <p className="text-[13px] text-muted-foreground">Not enough comps — widen search settings.</p>
             )}
           </div>
           <button
             type="button"
             onClick={handleExportPdf}
             disabled={exportingPdf || !liveValuation.suggestedPrice}
-            className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-[var(--surface)] px-3 py-2 text-[12.5px] font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-border"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-[var(--surface)] px-3 py-2 text-[12.5px] font-medium text-muted-foreground hover:bg-muted/40 disabled:opacity-50 dark:border-border"
           >
             {exportingPdf ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -1099,28 +1099,28 @@ export function CmaPanel({
 
   return (
     <div className="relative flex h-full min-h-0 flex-col">
-      <div className="relative flex shrink-0 items-center border-b border-gray-200/80 px-4 py-3 dark:border-border sm:px-6">
+      <div className="relative flex shrink-0 items-center border-b border-border px-4 py-3 dark:border-border sm:px-6">
         <Link
           href={propertyResearchLandingHref()}
-          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-muted-foreground dark:hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground"
         >
           <ArrowLeft className="size-3.5" />
           New search
         </Link>
         <div className="pointer-events-none absolute left-1/2 top-1/2 hidden max-w-[min(560px,calc(100%-8rem))] -translate-x-1/2 -translate-y-1/2 sm:block">
-          <div className="flex items-center gap-2.5 rounded-full border border-gray-200/90 bg-[var(--surface)] px-4 py-2 shadow-sm dark:border-border">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 dark:bg-muted">
+          <div className="flex items-center gap-2.5 rounded-full border border-border bg-[var(--surface)] px-4 py-2 shadow-sm dark:border-border">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted/40 text-muted-foreground dark:bg-muted">
               <Home className="size-4" />
             </span>
-            <span className="truncate text-[13px] font-medium text-gray-900 dark:text-foreground">{mapAddress}</span>
+            <span className="truncate text-[13px] font-medium text-foreground dark:text-foreground">{mapAddress}</span>
           </div>
         </div>
       </div>
 
       <div className="flex min-h-0 flex-1 overflow-hidden flex-col lg:flex-row">
-        <aside className="flex min-h-0 w-full shrink-0 flex-col overflow-hidden border-b border-gray-200/80 bg-gray-50/40 dark:border-border dark:bg-muted/20 lg:h-full lg:max-h-full lg:w-[380px] lg:border-b-0 lg:border-r">
+        <aside className="flex min-h-0 w-full shrink-0 flex-col overflow-hidden border-b border-border bg-muted/40 dark:border-border dark:bg-muted/20 lg:h-full lg:max-h-full lg:w-[380px] lg:border-b-0 lg:border-r">
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5">
-            <p className="truncate text-[14px] font-semibold text-gray-900 sm:hidden dark:text-foreground">{mapAddress}</p>
+            <p className="truncate text-[14px] font-semibold text-foreground sm:hidden dark:text-foreground">{mapAddress}</p>
             <div className="relative h-[240px] shrink-0 overflow-hidden rounded-2xl lg:hidden">
               {isLgUp === false ? cmaMap : null}
             </div>
@@ -1133,14 +1133,14 @@ export function CmaPanel({
               </div>
             )}
             {hasResults && (
-              <div className="space-y-4 border-t border-gray-200/80 pt-4 dark:border-border">
+              <div className="space-y-4 border-t border-border pt-4 dark:border-border">
                 {renderResultsHeader()}
                 {renderResultsMeta()}
                 {renderCompList()}
               </div>
             )}
           </div>
-          <div className="shrink-0 border-t border-gray-200/80 bg-[var(--surface)] p-4 sm:p-5 dark:border-border">
+          <div className="shrink-0 border-t border-border bg-[var(--surface)] p-4 sm:p-5 dark:border-border">
             {renderActionBar()}
           </div>
         </aside>
@@ -1151,7 +1151,7 @@ export function CmaPanel({
       </div>
 
       {loading && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 border-t border-gray-200/80 bg-[var(--surface)]/95 p-4 backdrop-blur-sm dark:border-border">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 border-t border-border bg-[var(--surface)]/95 p-4 backdrop-blur-sm dark:border-border">
           <DataLoadingState
             title="Running comp-based analysis"
             description="Scoring nearby sales and adjusting for beds, baths, and condition. This usually takes 10–20 seconds."

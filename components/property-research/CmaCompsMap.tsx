@@ -16,6 +16,9 @@ import {
   type MapCoordinate,
 } from '@/lib/cma-map-utils';
 
+/** Oikaro brand blue (matches --brand-mark), used for map overlays that can't read CSS variables. */
+const BRAND_BLUE = '#0668E1';
+
 export type CmaMapAreaMode = 'radius' | 'custom';
 
 export interface CmaCompsMapProps {
@@ -114,7 +117,7 @@ function createVertexElement(index: number) {
   el.style.height = '14px';
   el.style.borderRadius = '9999px';
   el.style.border = '2px solid #ffffff';
-  el.style.background = '#18181b';
+  el.style.background = BRAND_BLUE;
   el.style.boxShadow = '0 1px 4px rgba(0,0,0,0.25)';
   el.style.padding = '0';
   return el;
@@ -205,7 +208,7 @@ function ensureSearchAreaLayers(
 
 function mapControlButtonClass(extra?: string) {
   return cn(
-    'flex size-9 items-center justify-center text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-40',
+    'flex size-9 items-center justify-center text-muted-foreground transition-colors hover:bg-muted/40 disabled:opacity-40',
     extra,
   );
 }
@@ -270,9 +273,9 @@ export default function CmaCompsMap({
       const feature = searchAreaGeoJson(areaModeRef.current, subject, radiusMiles, customPointsRef.current);
       const isSatellite = mapStyleRef.current === 'satellite';
       const paints = {
-        fillColor: isSatellite ? '#fafafa' : '#3f3f46',
-        fillOpacity: isSatellite ? 0.34 : 0.12,
-        lineColor: isSatellite ? '#ffffff' : '#3f3f46',
+        fillColor: isSatellite ? '#fafafa' : BRAND_BLUE,
+        fillOpacity: isSatellite ? 0.34 : 0.1,
+        lineColor: isSatellite ? '#ffffff' : BRAND_BLUE,
         lineOpacity: isSatellite ? 0.92 : 0.45,
         isSatellite,
       };
@@ -332,7 +335,7 @@ export default function CmaCompsMap({
       const subjectMarker = new mapboxgl.Marker({
         element: createPinElement({
           label: 'Subject property',
-          background: '#18181b',
+          background: BRAND_BLUE,
           size: 28,
         }),
         anchor: 'center',
@@ -521,8 +524,8 @@ export default function CmaCompsMap({
     return (
       <div
         className={cn(
-          'flex items-center justify-center rounded-xl bg-gray-50 px-4 py-8 text-center text-[13px] text-gray-600',
-          fillContainer ? 'h-full min-h-0' : `border border-dashed border-gray-200 ${mapHeightClassName}`,
+          'flex items-center justify-center rounded-xl bg-muted/40 px-4 py-8 text-center text-[13px] text-muted-foreground',
+          fillContainer ? 'h-full min-h-0' : `border border-dashed border-border ${mapHeightClassName}`,
         )}
       >
         Map unavailable — add <code className="text-[12px]">NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN</code> to enable the comps map.
@@ -534,8 +537,8 @@ export default function CmaCompsMap({
     return (
       <div
         className={cn(
-          'flex items-center justify-center rounded-xl bg-gray-50 px-4 py-8 text-center text-[13px] text-gray-600',
-          fillContainer ? 'h-full min-h-0' : `border border-dashed border-gray-200 ${mapHeightClassName}`,
+          'flex items-center justify-center rounded-xl bg-muted/40 px-4 py-8 text-center text-[13px] text-muted-foreground',
+          fillContainer ? 'h-full min-h-0' : `border border-dashed border-border ${mapHeightClassName}`,
         )}
       >
         Map unavailable — subject coordinates were not returned for this address.
@@ -547,8 +550,8 @@ export default function CmaCompsMap({
     return (
       <div
         className={cn(
-          'flex items-center justify-center rounded-xl bg-gray-50 px-4 py-8 text-center text-[13px] text-gray-600',
-          fillContainer ? 'h-full min-h-0' : `border border-dashed border-gray-200 ${mapHeightClassName}`,
+          'flex items-center justify-center rounded-xl bg-muted/40 px-4 py-8 text-center text-[13px] text-muted-foreground',
+          fillContainer ? 'h-full min-h-0' : `border border-dashed border-border ${mapHeightClassName}`,
         )}
       >
         Map unavailable — none of the comps include location coordinates.
@@ -567,15 +570,15 @@ export default function CmaCompsMap({
     'h-full w-full [&_.mapboxgl-ctrl-attrib]:!hidden [&_.mapboxgl-ctrl-logo]:!hidden [&_.mapboxgl-ctrl-top-right]:!hidden';
 
   const controlRailClass =
-    'pointer-events-auto absolute right-4 top-4 z-20 overflow-hidden rounded-lg border border-gray-200/90 bg-white/95 shadow-md backdrop-blur-sm';
+    'pointer-events-auto absolute right-4 top-4 z-20 overflow-hidden rounded-lg border border-border bg-card/95 shadow-md backdrop-blur-sm';
 
   const recenterButtonClass =
-    'absolute bottom-[4.75rem] right-4 z-20 flex size-9 items-center justify-center rounded-lg border border-gray-200/90 bg-white/95 text-gray-700 shadow-md backdrop-blur-sm hover:bg-white';
+    'absolute bottom-[4.75rem] right-4 z-20 flex size-9 items-center justify-center rounded-lg border border-border bg-card/95 text-muted-foreground shadow-md backdrop-blur-sm hover:bg-white';
 
   return (
     <div className={cn(fillContainer ? 'h-full min-h-0 w-full' : hideLegend ? 'flex h-full min-h-0 flex-col' : 'space-y-2')}>
       {!hideLegend && !fillContainer && (
-        <div className="mb-2 flex flex-wrap items-center gap-3 text-[12px] text-gray-600">
+        <div className="mb-2 flex flex-wrap items-center gap-3 text-[12px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block size-3 rounded-full border border-white bg-[#0668E1] shadow-sm" />
             Subject
@@ -608,7 +611,7 @@ export default function CmaCompsMap({
               <button
                 type="button"
                 onClick={handleClearSelection}
-                className="absolute left-4 top-4 z-20 rounded-lg border border-gray-200/90 bg-white/95 px-3 py-2 text-[12.5px] font-medium text-gray-800 shadow-md backdrop-blur-sm hover:bg-white"
+                className="absolute left-4 top-4 z-20 rounded-lg border border-border bg-card/95 px-3 py-2 text-[12.5px] font-medium text-foreground shadow-md backdrop-blur-sm hover:bg-white"
               >
                 Clear selection
               </button>
@@ -619,7 +622,7 @@ export default function CmaCompsMap({
                 type="button"
                 aria-label="Zoom in"
                 onClick={handleZoomIn}
-                className={mapControlButtonClass('border-b border-gray-200/90')}
+                className={mapControlButtonClass('border-b border-border')}
               >
                 <Plus className="size-4" strokeWidth={2.25} />
               </button>
@@ -643,13 +646,13 @@ export default function CmaCompsMap({
             </button>
 
             <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center px-4">
-              <div className="pointer-events-auto inline-flex items-center rounded-full border border-gray-200/90 bg-white/95 p-1 shadow-md backdrop-blur-sm">
+              <div className="pointer-events-auto inline-flex items-center rounded-full border border-border bg-card/95 p-1 shadow-md backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() => handleAreaMode('radius')}
                   className={cn(
                     'rounded-full px-4 py-1.5 text-[12.5px] font-medium transition-colors',
-                    areaMode === 'radius' ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900',
+                    areaMode === 'radius' ? 'bg-brand-500 text-[var(--brand-foreground)]' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   Radius · {radiusMiles} mi
@@ -659,7 +662,7 @@ export default function CmaCompsMap({
                   onClick={() => handleAreaMode('custom')}
                   className={cn(
                     'rounded-full px-4 py-1.5 text-[12.5px] font-medium transition-colors',
-                    areaMode === 'custom' ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900',
+                    areaMode === 'custom' ? 'bg-brand-500 text-[var(--brand-foreground)]' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   Custom
@@ -672,7 +675,7 @@ export default function CmaCompsMap({
                 type="button"
                 aria-label={mapStyle === 'satellite' ? 'Show street map' : 'Show satellite map'}
                 onClick={() => setMapStyle((s) => (s === 'satellite' ? 'streets' : 'satellite'))}
-                className="flex size-9 items-center justify-center rounded-lg border border-gray-200/90 bg-white/95 text-gray-700 shadow-md backdrop-blur-sm hover:bg-white"
+                className="flex size-9 items-center justify-center rounded-lg border border-border bg-card/95 text-muted-foreground shadow-md backdrop-blur-sm hover:bg-white"
               >
                 {mapStyle === 'satellite' ? <MapIcon className="size-4" /> : <Satellite className="size-4" />}
               </button>

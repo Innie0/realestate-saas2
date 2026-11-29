@@ -22,7 +22,7 @@ function Toggle({
       onClick={() => onChange(!enabled)}
       className={cn(
         'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors',
-        enabled ? 'bg-gray-900' : 'bg-gray-300',
+        enabled ? 'bg-brand-500' : 'bg-muted-foreground/30',
       )}
     >
       <span
@@ -58,18 +58,18 @@ function Stepper({
         type="button"
         disabled={disabled || display <= min}
         onClick={() => onChange(Math.max(min, display - step))}
-        className="flex size-7 items-center justify-center rounded-md border border-gray-200 bg-[var(--surface)] text-gray-700 hover:bg-gray-50 disabled:opacity-40"
+        className="flex size-7 items-center justify-center rounded-md border border-border bg-[var(--surface)] text-muted-foreground hover:bg-muted/40 disabled:opacity-40"
       >
         −
       </button>
-      <span className="min-w-[2rem] text-center text-[13px] font-medium text-gray-900">
+      <span className="min-w-[2rem] text-center text-[13px] font-medium text-foreground">
         {value ?? '—'}
       </span>
       <button
         type="button"
         disabled={disabled || display >= max}
         onClick={() => onChange(Math.min(max, display + step))}
-        className="flex size-7 items-center justify-center rounded-md border border-gray-200 bg-[var(--surface)] text-gray-700 hover:bg-gray-50 disabled:opacity-40"
+        className="flex size-7 items-center justify-center rounded-md border border-border bg-[var(--surface)] text-muted-foreground hover:bg-muted/40 disabled:opacity-40"
       >
         +
       </button>
@@ -91,18 +91,18 @@ function CriteriaCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[10px] border border-gray-200 bg-[var(--surface)] p-3">
+    <div className="rounded-[10px] border border-border bg-[var(--surface)] p-3">
       <div className="mb-2 flex items-start justify-between gap-2">
         <div>
-          <p className="text-[12.5px] font-semibold text-gray-900">{title}</p>
+          <p className="text-[12.5px] font-semibold text-foreground">{title}</p>
           {subjectHint && (
-            <p className="text-[11px] text-gray-500">Subject: {subjectHint}</p>
+            <p className="text-[11px] text-muted-foreground">Subject: {subjectHint}</p>
           )}
         </div>
         <Toggle enabled={enabled} onChange={onEnabledChange} label={`Include ${title} in search`} />
       </div>
       <div className={cn(!enabled && 'pointer-events-none opacity-45')}>{children}</div>
-      <p className="mt-2 text-[10.5px] text-gray-500">
+      <p className="mt-2 text-[10.5px] text-muted-foreground">
         {enabled ? 'Included in search' : 'Excluded from search'}
       </p>
     </div>
@@ -139,7 +139,7 @@ export default function CmaAdvancedSearchParams({
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] text-gray-500">Min</p>
+          <p className="text-[10px] text-muted-foreground">Min</p>
           <Stepper
             value={criteria.bedsMin}
             onChange={(bedsMin) => patch({ bedsMin })}
@@ -148,7 +148,7 @@ export default function CmaAdvancedSearchParams({
           />
         </div>
         <div>
-          <p className="text-[10px] text-gray-500">Max</p>
+          <p className="text-[10px] text-muted-foreground">Max</p>
           <Stepper
             value={criteria.bedsMax}
             onChange={(bedsMax) => patch({ bedsMax })}
@@ -169,7 +169,7 @@ export default function CmaAdvancedSearchParams({
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] text-gray-500">Min</p>
+          <p className="text-[10px] text-muted-foreground">Min</p>
           <Stepper
             value={criteria.bathsMin}
             onChange={(bathsMin) => patch({ bathsMin })}
@@ -179,7 +179,7 @@ export default function CmaAdvancedSearchParams({
           />
         </div>
         <div>
-          <p className="text-[10px] text-gray-500">Max</p>
+          <p className="text-[10px] text-muted-foreground">Max</p>
           <Stepper
             value={criteria.bathsMax}
             onChange={(bathsMax) => patch({ bathsMax })}
@@ -200,7 +200,7 @@ export default function CmaAdvancedSearchParams({
       onEnabledChange={(yearBuiltEnabled) => patch({ yearBuiltEnabled })}
     >
       <div className="grid grid-cols-2 gap-2">
-        <label className="text-[11px] text-gray-600">
+        <label className="text-[11px] text-muted-foreground">
           From
           <input
             type="number"
@@ -210,10 +210,10 @@ export default function CmaAdvancedSearchParams({
                 yearBuiltMin: e.target.value === '' ? null : Number(e.target.value),
               })
             }
-            className="mt-1 w-full rounded-[8px] border border-gray-200 px-2 py-1.5 text-[12px]"
+            className="mt-1 w-full rounded-[8px] border border-border px-2 py-1.5 text-[12px]"
           />
         </label>
-        <label className="text-[11px] text-gray-600">
+        <label className="text-[11px] text-muted-foreground">
           To
           <input
             type="number"
@@ -223,7 +223,7 @@ export default function CmaAdvancedSearchParams({
                 yearBuiltMax: e.target.value === '' ? null : Number(e.target.value),
               })
             }
-            className="mt-1 w-full rounded-[8px] border border-gray-200 px-2 py-1.5 text-[12px]"
+            className="mt-1 w-full rounded-[8px] border border-border px-2 py-1.5 text-[12px]"
           />
         </label>
       </div>
@@ -255,14 +255,14 @@ export default function CmaAdvancedSearchParams({
                   sqftMax: Math.round((subject.squareFootage * (1 + factor)) / 10) * 10,
                 });
               }}
-              className="rounded-full border border-gray-200 px-2 py-0.5 text-[10.5px] font-medium text-gray-700 hover:bg-gray-50"
+              className="rounded-full border border-border px-2 py-0.5 text-[10.5px] font-medium text-muted-foreground hover:bg-muted/40"
             >
               ±{pct}%
             </button>
           ))}
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-[11px] text-gray-600">
+          <label className="text-[11px] text-muted-foreground">
             Min
             <input
               type="number"
@@ -270,10 +270,10 @@ export default function CmaAdvancedSearchParams({
               onChange={(e) =>
                 patch({ sqftMin: e.target.value === '' ? null : Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[8px] border border-gray-200 px-2 py-1.5 text-[12px]"
+              className="mt-1 w-full rounded-[8px] border border-border px-2 py-1.5 text-[12px]"
             />
           </label>
-          <label className="text-[11px] text-gray-600">
+          <label className="text-[11px] text-muted-foreground">
             Max
             <input
               type="number"
@@ -281,7 +281,7 @@ export default function CmaAdvancedSearchParams({
               onChange={(e) =>
                 patch({ sqftMax: e.target.value === '' ? null : Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[8px] border border-gray-200 px-2 py-1.5 text-[12px]"
+              className="mt-1 w-full rounded-[8px] border border-border px-2 py-1.5 text-[12px]"
             />
           </label>
         </div>
@@ -296,7 +296,7 @@ export default function CmaAdvancedSearchParams({
         onEnabledChange={(lotEnabled) => patch({ lotEnabled })}
       >
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-[11px] text-gray-600">
+          <label className="text-[11px] text-muted-foreground">
             Min
             <input
               type="number"
@@ -304,10 +304,10 @@ export default function CmaAdvancedSearchParams({
               onChange={(e) =>
                 patch({ lotMin: e.target.value === '' ? null : Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[8px] border border-gray-200 px-2 py-1.5 text-[12px]"
+              className="mt-1 w-full rounded-[8px] border border-border px-2 py-1.5 text-[12px]"
             />
           </label>
-          <label className="text-[11px] text-gray-600">
+          <label className="text-[11px] text-muted-foreground">
             Max
             <input
               type="number"
@@ -315,7 +315,7 @@ export default function CmaAdvancedSearchParams({
               onChange={(e) =>
                 patch({ lotMax: e.target.value === '' ? null : Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-[8px] border border-gray-200 px-2 py-1.5 text-[12px]"
+              className="mt-1 w-full rounded-[8px] border border-border px-2 py-1.5 text-[12px]"
             />
           </label>
         </div>
@@ -327,11 +327,11 @@ export default function CmaAdvancedSearchParams({
     return (
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[13px] font-semibold text-gray-900 dark:text-foreground">Search Parameters</p>
+          <p className="text-[13px] font-semibold text-foreground dark:text-foreground">Search Parameters</p>
           {matchPreviewLoading ? (
-            <span className="text-[11px] text-gray-500">Counting…</span>
+            <span className="text-[11px] text-muted-foreground">Counting…</span>
           ) : matchPreviewCount !== null ? (
-            <span className="text-[11px] font-medium text-gray-600">
+            <span className="text-[11px] font-medium text-muted-foreground">
               {matchPreviewCount} match{matchPreviewCount !== 1 ? 'es' : ''}
             </span>
           ) : null}
@@ -342,7 +342,7 @@ export default function CmaAdvancedSearchParams({
         <button
           type="button"
           onClick={() => setMoreOpen((v) => !v)}
-          className="text-[12.5px] font-medium text-gray-600 underline-offset-2 hover:text-gray-900 hover:underline dark:text-muted-foreground"
+          className="text-[12.5px] font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline dark:text-muted-foreground"
         >
           {moreOpen ? 'Hide extra filters' : 'More filters (sqft, lot)'}
         </button>
@@ -354,11 +354,11 @@ export default function CmaAdvancedSearchParams({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[13px] font-semibold text-gray-900">Comp filters</p>
+        <p className="text-[13px] font-semibold text-foreground">Comp filters</p>
         {matchPreviewLoading ? (
-          <span className="text-[11px] text-gray-500">Counting…</span>
+          <span className="text-[11px] text-muted-foreground">Counting…</span>
         ) : matchPreviewCount !== null ? (
-          <span className="text-[11px] font-medium text-gray-700">
+          <span className="text-[11px] font-medium text-muted-foreground">
             {matchPreviewCount} sale{matchPreviewCount !== 1 ? 's' : ''} match
           </span>
         ) : null}
