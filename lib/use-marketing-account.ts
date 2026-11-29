@@ -39,9 +39,9 @@ export function useMarketingAccount(): MarketingAccountState {
   return state;
 }
 
-/** Where the main "Start free trial" button should go, and what it should say. */
+/** Where the main "Get started" button should go, and what it should say. */
 export function marketingCta(state: MarketingAccountState): { href: string; label: string } {
   if (state === 'member') return { href: '/dashboard', label: 'Go to dashboard' };
-  if (state === 'needs_plan') return { href: '/pricing#plans', label: 'Start free trial' };
-  return { href: '/auth/signup', label: 'Start free trial' };
+  if (state === 'needs_plan') return { href: '/pricing#plans', label: 'Choose plan' };
+  return { href: '/auth/signup', label: 'Get started' };
 }
