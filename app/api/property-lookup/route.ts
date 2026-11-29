@@ -18,12 +18,12 @@ import {
 import { fetchRentcastPropertyWithFallback } from '@/lib/rentcast-property-fetch';
 
 /**
- * Check Rentcast sale listings for an active or recent listing at this address.
- * Non-fatal — returns null if not found or API unavailable.
+ * One Rentcast call for every sale listing (active and inactive) at an address.
+ * Non-fatal: returns [] if nothing is found or the API is unavailable.
  */
-async function fetchRentcastListing(street: string, city: string, state: string, zip: string) {
+async function fetchRentcastSaleListings(street: string, city: string, state: string, zip: string): Promise<any[]> {
   const rentcastKey = process.env.RENTCAST_API_KEY;
-  if (!rentcastKey) return null;
+  if (!rentcastKey || !street) return [];
 
   const addressParts = [street];
   if (city) addressParts.push(city);
@@ -32,64 +32,61 @@ async function fetchRentcastListing(street: string, city: string, state: string,
   const fullAddress = addressParts.join(', ');
 
   try {
-    // Check for active listing first
-    const params = new URLSearchParams({ address: fullAddress, status: 'Active', limit: '1' });
-    const url = `https://api.rentcast.io/v1/listings/sale?${params.toString()}`;
-
-    const response = await fetch(url, {
+    const params = new URLSearchParams({ address: fullAddress, limit: '10' });
+    const response = await fetch(`https://api.rentcast.io/v1/listings/sale?${params.toString()}`, {
       method: 'GET',
       headers: { 'X-Api-Key': rentcastKey, 'Accept': 'application/json' },
     });
-
-    if (!response.ok) return null;
-
+    if (!response.ok) return [];
     const data = await response.json();
-    const listing = Array.isArray(data) && data.length > 0 ? data[0] : null;
-    if (listing) {
-      console.log('Rentcast active listing found:', listing.formattedAddress, '| Price:', listing.price);
-    }
-    return listing;
+    return Array.isArray(data) ? data : [];
   } catch (err) {
     console.warn('Rentcast listing check failed (non-fatal):', err);
-    return null;
+    return [];
   }
 }
 
+function listingTime(listing: any): number {
+  const t = Date.parse(listing?.listedDate ?? listing?.createdDate ?? '');
+  return Number.isNaN(t) ? 0 : t;
+}
+
+/** Newest active listing and newest inactive listing from one Rentcast response. */
+function splitListings(listings: any[]): { active: any | null; inactive: any | null } {
+  const sorted = [...listings].sort((x, y) => listingTime(y) - listingTime(x));
+  return {
+    active: sorted.find((l) => l?.status === 'Active') ?? null,
+    inactive: sorted.find((l) => l?.status && l.status !== 'Active') ?? null,
+  };
+}
+
 /**
- * Check Rentcast inactive listings to see if the property recently sold on MLS.
- * Non-fatal — returns null if not found or API unavailable.
+ * Listings for this property. Tries the address as the agent typed it first, because
+ * Rentcast's own record can mangle rural names (e.g. "15056 Avenue 313" stored as
+ * "15056 Avenue", unit 313). Only spends a second call if the first finds nothing.
  */
-async function fetchRentcastRecentlySold(street: string, city: string, state: string, zip: string) {
-  const rentcastKey = process.env.RENTCAST_API_KEY;
-  if (!rentcastKey) return null;
-
-  const addressParts = [street];
-  if (city) addressParts.push(city);
-  addressParts.push(state);
-  if (zip) addressParts.push(zip);
-  const fullAddress = addressParts.join(', ');
-
-  try {
-    const params = new URLSearchParams({ address: fullAddress, status: 'Inactive', limit: '1' });
-    const url = `https://api.rentcast.io/v1/listings/sale?${params.toString()}`;
-
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: { 'X-Api-Key': rentcastKey, 'Accept': 'application/json' },
-    });
-
-    if (!response.ok) return null;
-
-    const data = await response.json();
-    const listing = Array.isArray(data) && data.length > 0 ? data[0] : null;
-    if (listing) {
-      console.log('Rentcast recently sold listing found:', listing.formattedAddress, '| Price:', listing.price);
-    }
-    return listing;
-  } catch (err) {
-    console.warn('Rentcast recently sold check failed (non-fatal):', err);
-    return null;
+async function fetchListingsForProperty(
+  typedStreet: string,
+  resolvedStreet: string,
+  city: string,
+  state: string,
+  zip: string,
+): Promise<{ active: any | null; inactive: any | null }> {
+  let listings = await fetchRentcastSaleListings(typedStreet, city, state, zip);
+  const normalize = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (listings.length === 0 && resolvedStreet && normalize(resolvedStreet) !== normalize(typedStreet)) {
+    listings = await fetchRentcastSaleListings(resolvedStreet, city, state, zip);
   }
+  const split = splitListings(listings);
+  console.log(
+    'Rentcast listings:',
+    typedStreet,
+    '| found',
+    listings.length,
+    '| active:',
+    split.active ? `${split.active.price} (listed ${split.active.listedDate}, last seen ${split.active.lastSeenDate})` : 'none',
+  );
+  return split;
 }
 
 /**
@@ -212,10 +209,13 @@ export async function POST(request: NextRequest) {
     const resolvedStreet = rentcastProperty?.addressLine1 || street;
     const resolvedCity = rentcastProperty?.city || city;
     const resolvedZip = rentcastProperty?.zipCode || zip;
-    const [rawActiveListing, rawRecentlySoldListing] = await Promise.all([
-      fetchRentcastListing(resolvedStreet, resolvedCity, state, resolvedZip),
-      fetchRentcastRecentlySold(resolvedStreet, resolvedCity, state, resolvedZip),
-    ]);
+    const { active: rawActiveListing, inactive: rawRecentlySoldListing } = await fetchListingsForProperty(
+      street,
+      resolvedStreet,
+      resolvedCity || city,
+      state,
+      resolvedZip || zip,
+    );
     // Rentcast sometimes keeps old listings marked "Active". Only call it for sale if it really is.
     const activeListing = isListingStillActive(rawActiveListing, rentcastProperty?.lastSaleDate)
       ? rawActiveListing
