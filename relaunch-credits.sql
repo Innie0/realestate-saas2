@@ -90,9 +90,9 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 BEGIN
-  IF current_setting('request.jwt.claim.role', true) IS DISTINCT FROM 'service_role'
-     AND COALESCE(auth.role(), '') <> 'service_role'
-     AND current_user NOT IN ('postgres', 'supabase_admin', 'service_role') THEN
+  -- Through the API, current_user is the caller's role: 'authenticated' for signed-in
+  -- users, 'service_role' for the server. Dashboard / SQL editor runs as postgres.
+  IF current_user NOT IN ('postgres', 'supabase_admin', 'service_role') THEN
     IF NEW.subscription_status IS DISTINCT FROM OLD.subscription_status
        OR NEW.subscription_plan IS DISTINCT FROM OLD.subscription_plan
        OR NEW.stripe_customer_id IS DISTINCT FROM OLD.stripe_customer_id
