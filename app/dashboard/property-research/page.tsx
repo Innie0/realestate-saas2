@@ -79,21 +79,20 @@ function PropertyResearchLandingContent() {
     [router],
   );
 
+  // Recent searches follow the selected mode: "Run CMA" opens the CMA, otherwise owner & details.
   const handleHistorySelect = useCallback(
     (entry: PropertyResearchHistoryEntry) => {
+      const fields = {
+        street: entry.street,
+        city: entry.city,
+        state: entry.state,
+        zip: entry.zip,
+      };
       router.push(
-        subjectPropertyHref(
-          {
-            street: entry.street,
-            city: entry.city,
-            state: entry.state,
-            zip: entry.zip,
-          },
-          { auto: true },
-        ),
+        searchMode === 'cma' ? cmaPropertyHref(fields) : subjectPropertyHref(fields, { auto: true }),
       );
     },
-    [router],
+    [router, searchMode],
   );
 
   return (
