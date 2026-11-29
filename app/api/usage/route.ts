@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
       .eq('id', user.id)
       .single();
 
-    const plan = getPlanName(userData?.subscription_plan, userData?.subscription_status);
+    const plan = getPlanName(userData?.subscription_plan, userData?.subscription_status, user.email);
     const usage = await getAllUsage(supabase, user.id);
     const hasAccess = hasAppAccess(userData?.subscription_status, user.email);
     const hasAgentProfile = hasAgentProfileAccess(
