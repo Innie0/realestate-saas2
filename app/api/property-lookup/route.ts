@@ -212,10 +212,17 @@ export async function POST(request: NextRequest) {
     const resolvedStreet = rentcastProperty?.addressLine1 || street;
     const resolvedCity = rentcastProperty?.city || city;
     const resolvedZip = rentcastProperty?.zipCode || zip;
-    const [activeListing, recentlySoldListing] = await Promise.all([
+    const [rawActiveListing, rawRecentlySoldListing] = await Promise.all([
       fetchRentcastListing(resolvedStreet, resolvedCity, state, resolvedZip),
       fetchRentcastRecentlySold(resolvedStreet, resolvedCity, state, resolvedZip),
     ]);
+    // Rentcast sometimes keeps old listings marked "Active". Only call it for sale if it really is.
+    const activeListing = isListingStillActive(rawActiveListing, rentcastProperty?.lastSaleDate)
+      ? rawActiveListing
+      : null;
+    // A stale "active" listing is still useful history: show it as a past listing instead.
+    const recentlySoldListing =
+      rawRecentlySoldListing ?? (rawActiveListing && !activeListing ? { ...rawActiveListing, status: 'Inactive' } : null);
 
     // Extract owner name from Rentcast county records
     const rentcastOwnerName = rentcastProperty?.owner?.names?.[0] || null;
@@ -536,6 +543,29 @@ function buildPropertyDetails(property: any, latestAssessment: any) {
 /**
  * Build a clean listing info object from a Rentcast active listing record.
  */
+/** Days without Rentcast seeing a listing before we stop treating it as on the market. */
+const STALE_LISTING_DAYS = 30;
+
+/**
+ * True only when a listing is plausibly still for sale: marked active, not removed,
+ * not followed by a recorded sale, and seen by Rentcast recently.
+ */
+function isListingStillActive(listing: any, lastSaleDate: string | null | undefined): boolean {
+  if (!listing) return false;
+  if (listing.status && listing.status !== 'Active') return false;
+  if (listing.removedDate) return false;
+
+  const listed = Date.parse(listing.listedDate ?? '');
+  const sold = Date.parse(lastSaleDate ?? '');
+  if (!Number.isNaN(listed) && !Number.isNaN(sold) && sold >= listed) return false;
+
+  const lastSeen = Date.parse(listing.lastSeenDate ?? '');
+  if (!Number.isNaN(lastSeen) && Date.now() - lastSeen > STALE_LISTING_DAYS * 24 * 60 * 60 * 1000) {
+    return false;
+  }
+  return true;
+}
+
 function buildListingInfo(listing: any) {
   if (!listing) return null;
 
