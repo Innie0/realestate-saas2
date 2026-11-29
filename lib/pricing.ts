@@ -31,7 +31,7 @@ export const MONTHLY_RESEARCH_CREDITS = 15;
 /** No free trial: plans are charged up front with a money-back guarantee. */
 export const MONEY_BACK_DAYS = 7;
 export const MONEY_BACK_CHECKOUT_NOTE =
-  `7-day money-back guarantee: email support@oikaro.com within ${MONEY_BACK_DAYS} days of your first payment for a full refund. Your plan renews monthly until you cancel.`;
+  `7-day money-back guarantee: email support@oikaro.com within ${MONEY_BACK_DAYS} days of your first payment for a full refund. Your plan renews each billing period (monthly or yearly) until you cancel.`;
 export const CREDIT_PACK_SIZE = 10;
 export const CREDIT_PACK_PRICE = 10;
 
@@ -126,7 +126,7 @@ export const PLAN_COMPARISON_ROWS = [
 ] as const;
 
 export function getPricingFootnote(): string {
-  return `Billed monthly · ${MONEY_BACK_DAYS}-day money-back guarantee · Cancel anytime`;
+  return `Billed monthly or yearly · ${MONEY_BACK_DAYS}-day money-back guarantee · Cancel anytime`;
 }
 
 export const ALL_STARTER_PRICE_IDS = [
@@ -166,8 +166,8 @@ export function isAnyAnnualBillingAvailable(): boolean {
 
 /** All configured Stripe price IDs accepted at checkout. */
 export function getValidCheckoutPriceIds(): string[] {
-  // Only the single plan is sold now (Pro / annual stay out of checkout).
-  return [STARTER_MONTHLY_PRICE_ID].filter(Boolean);
+  // The single Oikaro plan, billed monthly or yearly. Pro stays out of checkout.
+  return [STARTER_MONTHLY_PRICE_ID, STARTER_ANNUAL_PRICE_ID].filter(Boolean);
 }
 
 export function isCreditPackPriceId(priceId: string | null | undefined): boolean {

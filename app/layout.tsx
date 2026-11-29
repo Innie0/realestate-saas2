@@ -5,7 +5,7 @@ import MetaPixel from '@/components/analytics/MetaPixel';
 import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GlobalStructuredData } from '@/components/seo/StructuredData';
-import { SITE_NAME, SITE_NAME_ALT, SITE_DESCRIPTION, SITE_DOMAIN, SITE_URL } from '@/lib/site-config';
+import { SITE_NAME, SITE_NAME_ALT, SITE_DESCRIPTION, SITE_DOMAIN, SITE_TAGLINE, SITE_URL } from '@/lib/site-config';
 import './globals.css';
 
 // All fonts are self-hosted (@fontsource, imported in globals.css, variables set in :root).
@@ -19,7 +19,7 @@ const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
  */
 export const metadata: Metadata = {
   title: {
-    default: `Properties for Sale | ${SITE_NAME_ALT}`,
+    default: `${SITE_NAME_ALT} – ${SITE_TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -27,15 +27,11 @@ export const metadata: Metadata = {
   keywords: [
     SITE_NAME,
     SITE_DOMAIN,
-    'real estate agent tools',
-    'AI listing description generator',
-    'property listing software',
-    'real estate CRM',
-    'real estate lead capture',
-    'real estate transaction management',
-    'MLS listing description',
-    'real estate marketing tools',
-    'property showing scheduler',
+    'property owner phone number lookup',
+    'skip tracing for real estate agents',
+    'find homeowner contact info',
+    'real estate CMA tool',
+    'comps for any address',
     'real estate agent software',
   ],
   authors: [{ name: 'Ali Ali', url: `${SITE_URL}/about` }],
@@ -49,20 +45,20 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: SITE_NAME_ALT,
-    title: `Properties for Sale | ${SITE_NAME_ALT}`,
+    title: `${SITE_NAME_ALT} – ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
     images: [
       {
         url: '/logo-wordmark.png',
         width: 800,
         height: 240,
-        alt: `${SITE_NAME_ALT} – Properties for Sale`,
+        alt: `${SITE_NAME_ALT} – ${SITE_TAGLINE}`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Properties for Sale | ${SITE_NAME_ALT}`,
+    title: `${SITE_NAME_ALT} – ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
     images: ['/logo-wordmark.png'],
   },

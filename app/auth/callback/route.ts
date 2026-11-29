@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { hasAppAccess, isAdminEmail, isFreePro } from '@/lib/subscription';
 import { stripe } from '@/lib/stripe-server';
-import { MONEY_BACK_CHECKOUT_NOTE, STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
+import { MONEY_BACK_CHECKOUT_NOTE, STARTER_ANNUAL_PRICE_ID, STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
 import { NEW_SIGNUP_COOKIE } from '@/lib/meta-pixel';
 
 /** An account created in the last few minutes is a new Google sign-up, not a returning sign-in. */
@@ -23,6 +23,7 @@ function withSignupFlag(response: NextResponse, isNewAccount: boolean): NextResp
 // Only the single Oikaro plan is sold now.
 const PLAN_PRICE_IDS: Record<string, string> = {
   starter: STARTER_MONTHLY_PRICE_ID,
+  'starter-annual': STARTER_ANNUAL_PRICE_ID,
 };
 
 export async function GET(request: Request) {

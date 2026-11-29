@@ -11,10 +11,11 @@ import AuthSubmitButton from '@/components/marketing/AuthSubmitButton';
 import MarketingInput from '@/components/marketing/MarketingInput';
 import { signUpWithEmail, signInWithGoogle, supabase } from '@/lib/supabase';
 import { trackMetaEventBeforeLeaving } from '@/lib/meta-pixel';
-import { PRO_MONTHLY_PRICE_ID, STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
+import { PRO_MONTHLY_PRICE_ID, STARTER_ANNUAL_PRICE_ID, STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
 
 const PLAN_PRICE_IDS: Record<string, string> = {
   starter: STARTER_MONTHLY_PRICE_ID,
+  'starter-annual': STARTER_ANNUAL_PRICE_ID,
   pro: PRO_MONTHLY_PRICE_ID,
 };
 

@@ -4,6 +4,8 @@
 
 'use client';
 
+import { STARTER_ANNUAL_PRICE_ID } from '@/lib/pricing';
+
 import { useState } from 'react';
 import { CreditCard, Loader2 } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -46,7 +48,9 @@ export default function SubscribeButton({
       const data = await response.json();
 
       if (response.status === 401) {
-        const slug = planSlug || planName.toLowerCase();
+        const baseSlug = planSlug || planName.toLowerCase();
+        // Keep the yearly choice through signup so the right price is charged
+        const slug = priceId && priceId === STARTER_ANNUAL_PRICE_ID ? 'starter-annual' : baseSlug;
         window.location.href = `/auth/signup?plan=${slug}`;
         return;
       }
