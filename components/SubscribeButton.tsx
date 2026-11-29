@@ -92,7 +92,7 @@ export default function SubscribeButton({
           ) : (
             <CreditCard className="h-4 w-4" />
           )}
-          {loading ? 'Processing...' : `Start 7-day free trial — ${planName}`}
+          {loading ? 'Processing...' : `Get ${planName} — $29/month`}
         </button>
         {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
       </div>
@@ -103,7 +103,7 @@ export default function SubscribeButton({
     <div className={className}>
       <Button onClick={handleSubscribe} isLoading={loading} disabled={loading} className="w-full">
         <CreditCard className="w-4 h-4 mr-2" />
-        {loading ? 'Processing...' : `Start 7-day free trial — ${planName}`}
+        {loading ? 'Processing...' : `Get ${planName} — $29/month`}
       </Button>
       {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
     </div>

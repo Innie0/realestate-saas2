@@ -31,7 +31,7 @@ export default function LandingFooter() {
                 Find your next listing's owner in seconds.
               </p>
               <p className="mt-3 text-sm leading-[1.6] text-white/70">
-                7 days free, cancel anytime. Then $29/month.
+                $29/month. 7-day money-back guarantee, cancel anytime.
               </p>
             </div>
             <div className="flex w-full flex-col gap-3">
@@ -39,7 +39,7 @@ export default function LandingFooter() {
                 href="/auth/signup"
                 className="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#0A0A0A] px-[22px] text-[15px] font-semibold text-white transition-colors hover:bg-[#262626]"
               >
-                Start free trial
+                Get started
               </Link>
               <Link
                 href="/auth/login"

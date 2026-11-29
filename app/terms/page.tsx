@@ -248,12 +248,12 @@ export default function TermsPage() {
               
               <h3 className="font-display text-xl font-medium tracking-[-0.01em] text-mkt-foreground mb-3 mt-6">Subscription Plans</h3>
               <p className="text-mkt-secondary leading-relaxed mb-4">
-                Access to the Service requires a paid subscription (Starter or Pro plan). Subscription fees, features included, billing cycles, and payment terms are clearly displayed on our pricing page before you subscribe. All payments are processed securely through Stripe.
+                Access to the Service requires a paid monthly subscription. Subscription fees, features included, billing cycles, and payment terms are clearly displayed on our pricing page before you subscribe. All payments are processed securely through Stripe.
               </p>
 
-              <h3 className="font-display text-xl font-medium tracking-[-0.01em] text-mkt-foreground mb-3 mt-6">Free Trial</h3>
+              <h3 className="font-display text-xl font-medium tracking-[-0.01em] text-mkt-foreground mb-3 mt-6">7-Day Money-Back Guarantee</h3>
               <p className="text-mkt-secondary leading-relaxed mb-4">
-                New subscriptions include a 7-day free trial period. You will not be charged during the trial. If you do not cancel before the trial ends, your subscription will automatically begin and you will be charged.
+                There is no free trial. Your first month is charged when you subscribe. If you are not satisfied, email support@oikaro.com within 7 days of your first subscription payment and we will refund that payment in full and cancel your subscription. This guarantee applies to your first subscription payment only, once per customer, and does not cover renewal payments or extra credit packs.
               </p>
 
               <h3 className="font-display text-xl font-medium tracking-[-0.01em] text-mkt-foreground mb-3 mt-6">Billing</h3>
@@ -267,7 +267,7 @@ export default function TermsPage() {
 
               <h3 className="font-display text-xl font-medium tracking-[-0.01em] text-mkt-foreground mb-3 mt-6">Refunds</h3>
               <p className="text-mkt-secondary leading-relaxed mb-4">
-                Subscription fees are non-refundable except:
+                Apart from the 7-day money-back guarantee above, subscription fees and extra credit packs are non-refundable except:
               </p>
               <ul className="list-disc list-inside text-mkt-secondary space-y-2 mb-4">
                 <li>If required by applicable law</li>

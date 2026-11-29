@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase-server';
 import { stripe } from '@/lib/stripe-server';
 import { createAdminClient } from '@/lib/supabase-admin';
-import { CREDIT_PACK_SIZE, isCreditPackPriceId, isValidCheckoutPriceId } from '@/lib/pricing';
+import { CREDIT_PACK_SIZE, MONEY_BACK_CHECKOUT_NOTE, isCreditPackPriceId, isValidCheckoutPriceId } from '@/lib/pricing';
 
 /**
  * POST /api/stripe/checkout
@@ -136,18 +136,12 @@ export async function POST(req: NextRequest) {
       billing_address_collection: 'auto',
     };
 
-    // 7-day trial for new subscriptions only
-    if (mode === 'subscription' && !hasExistingSubscription) {
-      sessionConfig.subscription_data = {
-        trial_period_days: 7,
-        trial_settings: {
-          end_behavior: {
-            missing_payment_method: 'cancel',
-          },
-        },
+    // No free trial: the first month is charged today and covered by a 7-day
+    // money-back guarantee (refunds are issued manually from the Stripe dashboard).
+    if (mode === 'subscription') {
+      sessionConfig.custom_text = {
+        submit: { message: MONEY_BACK_CHECKOUT_NOTE },
       };
-      // Collect payment method upfront but don't charge until trial ends
-      sessionConfig.payment_method_collection = 'always';
     }
 
     // Create checkout session

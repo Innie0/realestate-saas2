@@ -182,7 +182,7 @@ function SignUpForm() {
             Create your account
           </h1>
           <p className="mt-2 text-sm text-mkt-secondary sm:text-base">
-            Set up your account, then start your 7-day free trial — no charge until the trial ends.
+            Set up your account, then choose your plan. 7-day money-back guarantee.
           </p>
         </div>
 

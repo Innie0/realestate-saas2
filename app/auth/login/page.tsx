@@ -177,7 +177,7 @@ export default function LoginPage() {
                 href="/auth/signup"
                 className="font-medium text-mkt-foreground transition-opacity hover:opacity-70"
               >
-                Start your 7-day free trial
+                Create an account
               </Link>
             </p>
           </AuthFormMotion>

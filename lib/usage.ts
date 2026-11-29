@@ -1,6 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js';
 import { getPaidPlanName, hasAppAccess, isAdminEmail, isFreePro, PRO_PRICE_ID, STARTER_PRICE_ID } from '@/lib/subscription';
-import { MONTHLY_RESEARCH_CREDITS, TRIAL_RESEARCH_CREDITS } from '@/lib/pricing';
+import { MONTHLY_RESEARCH_CREDITS } from '@/lib/pricing';
 import { createAdminClient } from '@/lib/supabase-admin';
 
 /**
@@ -30,10 +30,11 @@ function currentMonthPeriod(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 }
 
-/** Monthly included credits; trials get fewer so free trials can't run up API bills. */
-function includedCredits(plan: PlanName, subscriptionStatus?: string | null): number {
+/** Monthly included credits. (No free trial: every account is paid, so everyone gets the full pool.) */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function includedCredits(plan: PlanName, _subscriptionStatus?: string | null): number {
   if (plan === 'pro') return Infinity;
-  return subscriptionStatus === 'trialing' ? TRIAL_RESEARCH_CREDITS : MONTHLY_RESEARCH_CREDITS;
+  return MONTHLY_RESEARCH_CREDITS;
 }
 
 async function getBonusCredits(supabase: SupabaseClient, userId: string): Promise<number> {

@@ -1,4 +1,4 @@
-import { getStarterProComparisonAnswer, TRIAL_RESEARCH_CREDITS } from '@/lib/pricing';
+import { getStarterProComparisonAnswer, MONEY_BACK_DAYS, MONTHLY_RESEARCH_CREDITS } from '@/lib/pricing';
 
 export type MarketingFaqItem = {
   question: string;
@@ -22,7 +22,7 @@ export const MARKETING_FAQ_ITEMS: MarketingFaqItem[] = [
   },
   {
     question: 'Is there a free trial?',
-    answer: `Yes. Every account starts with a 7-day free trial that includes ${TRIAL_RESEARCH_CREDITS} credits so you can try it on real addresses. You add a card at checkout, but you aren't charged until the trial ends. Cancel anytime before then from Plan & Credits → Manage billing.`,
+    answer: `No free trial, but there's a ${MONEY_BACK_DAYS}-day money-back guarantee. You pay for your first month up front and get all ${MONTHLY_RESEARCH_CREDITS} credits right away. If it's not for you, email support@oikaro.com within ${MONEY_BACK_DAYS} days of your first payment and we'll refund it in full, no questions asked.`,
   },
   {
     question: 'Do repeat searches use credits?',

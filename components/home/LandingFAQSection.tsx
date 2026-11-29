@@ -62,7 +62,7 @@ export default function LandingFAQSection() {
             Common questions
           </h2>
           <p data-reveal className="mt-4 text-base leading-[1.65] text-white/75">
-            Straight answers about trials, billing, and how Oikaro handles your client data.
+            Straight answers about pricing, refunds, and where the owner data comes from.
           </p>
         </LandingStaggerReveal>
 

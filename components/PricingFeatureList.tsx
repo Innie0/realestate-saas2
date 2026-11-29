@@ -74,7 +74,7 @@ export default function PricingFeatureList({
       <ul className={`space-y-2 ${className}`}>
         <li className="flex items-start gap-2.5">
           <FeatureIcon icon={icon} iconClass={iconClass} marketing={isMarketing} />
-          <span className={`text-sm ${textClass}`}>7-day free trial</span>
+          <span className={`text-sm ${textClass}`}>7-day money-back guarantee</span>
         </li>
         <li className="pt-0.5">
           <span className={`text-sm font-semibold ${headingClass}`}>{PRO_PLAN_INTRO}</span>

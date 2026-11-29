@@ -3,14 +3,14 @@ import { SITE_NAME_ALT } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: `${SITE_NAME_ALT} pricing — Starter and Pro plans for real estate agents. 7-day free trial, AI listings, CRM, lead capture, and transaction tools.`,
+  description: `${SITE_NAME_ALT} pricing — one $29/month plan: owner phone numbers, emails and CMAs for any address. 7-day money-back guarantee.`,
   alternates: {
     canonical: '/pricing',
   },
   openGraph: {
     title: `Pricing | ${SITE_NAME_ALT}`,
     description:
-      'Compare Starter and Pro plans. AI listing tools, lead capture, CRM, and more — with a 7-day free trial.',
+      'One $29/month plan with 15 research credits. Owner contact info and CMAs for any address. 7-day money-back guarantee.',
     url: '/pricing',
   },
 };

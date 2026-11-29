@@ -19,7 +19,7 @@ import {
   STARTER_PLAN_DESCRIPTION,
   PLAN_DISPLAY_NAME,
   MONTHLY_RESEARCH_CREDITS,
-  TRIAL_RESEARCH_CREDITS,
+  MONEY_BACK_DAYS,
   CREDIT_PACK_SIZE,
   CREDIT_PACK_PRICE,
   getAnnualSavings,
@@ -139,16 +139,16 @@ export default function PricingPage() {
                 ) : (
                   <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-mkt-border bg-mkt-background px-3 py-1 text-xs font-medium text-mkt-secondary sm:mb-6 sm:px-4 sm:py-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
-                    7-day free trial
+                    {MONEY_BACK_DAYS}-day money-back guarantee
                   </span>
                 )}
                 <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.02em] text-mkt-foreground sm:text-5xl lg:text-6xl">
-                  {isAuthenticated ? 'Last step: start your free trial' : 'One plan. Simple credits.'}
+                  {isAuthenticated ? 'Last step: choose your plan' : 'One plan. Simple credits.'}
                 </h1>
                 <p className="mx-auto mt-3 max-w-xl text-[15px] leading-[1.55] text-mkt-secondary sm:mt-4 sm:text-lg">
                   {isAuthenticated
-                    ? '$0 today, nothing is charged for 7 days.'
-                    : `Owner phone numbers, emails and comps for ${MONTHLY_RESEARCH_CREDITS} addresses a month. You won't be charged until the trial ends.`}
+                    ? `Your ${MONTHLY_RESEARCH_CREDITS} credits are ready as soon as you subscribe. Not for you? Full refund within ${MONEY_BACK_DAYS} days.`
+                    : `Owner phone numbers, emails and comps for ${MONTHLY_RESEARCH_CREDITS} addresses a month. Not for you? Full refund within ${MONEY_BACK_DAYS} days.`}
                 </p>
 
                 {!isAuthenticated && (
@@ -207,7 +207,7 @@ export default function PricingPage() {
                       <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                         <span className="inline-flex items-center gap-1.5 rounded-mkt-button bg-[#0668E1] px-4 py-1 text-xs font-medium text-white">
                           <Sparkles className="h-3 w-3" />
-                          Free for 7 days
+                          Money-back guarantee
                         </span>
                       </div>
                     )}
@@ -226,14 +226,14 @@ export default function PricingPage() {
                       </div>
                       {billingInterval === 'annual' ? (
                         <p className="mt-1.5 text-xs text-mkt-secondary">
-                          Billed {getPlanDisplayPrice(plan.slug, 'annual')} yearly after your trial
+                          Billed {getPlanDisplayPrice(plan.slug, 'annual')} yearly
                           <span className="ml-1.5 font-semibold text-[#047857]">
                             Save ${getAnnualSavings(plan.slug)}
                           </span>
                         </p>
                       ) : (
                         <p className="mt-1.5 text-xs text-mkt-secondary">
-                          Billed monthly after your trial
+                          Billed monthly, renews until you cancel
                           {showAnnual && <> · {formatYearlyHint(plan.slug)}</>}
                         </p>
                       )}
@@ -249,7 +249,7 @@ export default function PricingPage() {
                         className="w-full"
                       />
                       <p className="mt-2 text-center text-xs text-mkt-secondary">
-                        $0 due today · Cancel anytime before day 8
+                        Full refund within {MONEY_BACK_DAYS} days of your first payment · Cancel anytime
                       </p>
                     </div>
 
@@ -289,7 +289,10 @@ export default function PricingPage() {
                     Need more? Add {CREDIT_PACK_SIZE} credits for ${CREDIT_PACK_PRICE} anytime. Extra credits never expire.
                   </li>
                   <li>Looking up an address you already searched is free for a while, so re-opening results costs nothing.</li>
-                  <li>Your 7-day free trial includes {TRIAL_RESEARCH_CREDITS} credits to try it on real addresses.</li>
+                  <li>
+                    {MONEY_BACK_DAYS}-day money-back guarantee: email support@oikaro.com within {MONEY_BACK_DAYS} days of
+                    your first payment for a full refund.
+                  </li>
                 </ul>
               </div>
 
@@ -312,7 +315,7 @@ export default function PricingPage() {
             </div>
           </section>
 
-          {/* Phones: keep the trial button one tap away while scrolling */}
+          {/* Phones: keep the subscribe button one tap away while scrolling */}
           <div
             className={`fixed inset-x-0 bottom-0 z-50 border-t border-mkt-border bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-200 md:hidden ${
               showStickyBar ? 'translate-y-0' : 'pointer-events-none translate-y-full'
@@ -324,7 +327,7 @@ export default function PricingPage() {
                 <span className="font-semibold text-mkt-foreground">{PLAN_DISPLAY_NAME}</span> · ${getMonthlyEquivalent('starter', billingInterval)}/month
                 {billingInterval === 'annual' ? ', billed yearly' : ''}
               </span>
-              <span>$0 due today</span>
+              <span>Money-back guarantee</span>
             </div>
             <SubscribeButton
               priceId={getStripePriceId('starter', billingInterval)}

@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { hasAppAccess, isAdminEmail, isFreePro } from '@/lib/subscription';
 import { stripe } from '@/lib/stripe-server';
-import { STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
+import { MONEY_BACK_CHECKOUT_NOTE, STARTER_MONTHLY_PRICE_ID } from '@/lib/pricing';
 import { NEW_SIGNUP_COOKIE } from '@/lib/meta-pixel';
 
 /** An account created in the last few minutes is a new Google sign-up, not a returning sign-in. */
@@ -80,11 +80,7 @@ export async function GET(request: Request) {
           metadata: { user_id: user.id },
           allow_promotion_codes: true,
           billing_address_collection: 'auto',
-          subscription_data: {
-            trial_period_days: 7,
-            trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
-          },
-          payment_method_collection: 'always',
+          custom_text: { submit: { message: MONEY_BACK_CHECKOUT_NOTE } },
         });
 
         if (session.url) {

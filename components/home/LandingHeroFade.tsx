@@ -99,7 +99,7 @@ export default function LandingHeroFade() {
             </div>
 
             <p className="mt-5 text-[14px] text-white/70">
-              7 days free · $29/month after · Cancel anytime
+              $29/month · 7-day money-back guarantee · Cancel anytime
             </p>
           </div>
         </div>

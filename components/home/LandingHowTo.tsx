@@ -112,10 +112,10 @@ export default function LandingHowTo() {
           href="/auth/signup"
           className="inline-flex h-[52px] items-center rounded-[10px] bg-[#0668E1] px-[26px] text-[15.5px] font-semibold text-white transition-colors hover:bg-[#0450b0]"
         >
-          Start free trial
+          Get started
         </Link>
         <span className="text-[14.5px] text-[#6B6D76]">
-          7 days free · $29/month after · Cancel anytime
+          $29/month · 7-day money-back guarantee · Cancel anytime
         </span>
       </div>
     </section>

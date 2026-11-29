@@ -70,7 +70,7 @@ export default function LandingPricingSection() {
                     amount={plan.amount}
                     className="text-4xl font-medium tabular-nums tracking-tight text-mkt-foreground"
                   />
-                  <span className="text-sm text-mkt-secondary">/ mo after trial</span>
+                  <span className="text-sm text-mkt-secondary">/ month</span>
                 </div>
                 {isAnyAnnualBillingAvailable() ? (
                   <p className="mt-2 text-xs text-mkt-secondary">
@@ -84,7 +84,7 @@ export default function LandingPricingSection() {
                 variant={plan.popular ? 'primary' : 'secondary'}
                 className="mb-8 w-full"
               >
-                Start your 7-day free trial
+                Get started
               </MarketingButton>
 
               <div className="mb-5 border-t border-mkt-border" />

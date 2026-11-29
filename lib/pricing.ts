@@ -28,8 +28,10 @@ export const PLAN_PRICES = {
 
 /** Research credits: 1 credit = 1 owner lookup (with phone + email) or 1 CMA report. */
 export const MONTHLY_RESEARCH_CREDITS = 15;
-/** Credits during the 7-day free trial (kept low: every lookup is a paid API call). */
-export const TRIAL_RESEARCH_CREDITS = 3;
+/** No free trial: plans are charged up front with a money-back guarantee. */
+export const MONEY_BACK_DAYS = 7;
+export const MONEY_BACK_CHECKOUT_NOTE =
+  `7-day money-back guarantee: email support@oikaro.com within ${MONEY_BACK_DAYS} days of your first payment for a full refund. Your plan renews monthly until you cancel.`;
 export const CREDIT_PACK_SIZE = 10;
 export const CREDIT_PACK_PRICE = 10;
 
@@ -39,7 +41,7 @@ export const STARTER_PLAN_DESCRIPTION =
 export const PRO_PLAN_DESCRIPTION = 'Unlimited research (internal accounts only)';
 
 export const STARTER_FEATURES = [
-  '7-day free trial',
+  '7-day money-back guarantee',
   `${MONTHLY_RESEARCH_CREDITS} research credits per month`,
   'Owner name, phone numbers & emails for any address',
   'Property details, tax and sale history',
@@ -101,7 +103,7 @@ export const PRO_EXCLUSIVE_FEATURES = [
 
 /** @deprecated Use PRO_PLAN_INTRO + PRO_EXCLUSIVE_FEATURES for Pro plan cards */
 export const PRO_FEATURES = [
-  '7-day free trial',
+  '7-day money-back guarantee',
   PRO_PLAN_INTRO,
   ...PRO_EXCLUSIVE_FEATURES,
 ] as const;
@@ -124,7 +126,7 @@ export const PLAN_COMPARISON_ROWS = [
 ] as const;
 
 export function getPricingFootnote(): string {
-  return `7-day free trial (${TRIAL_RESEARCH_CREDITS} credits) · Cancel anytime · Billed monthly after trial`;
+  return `Billed monthly · ${MONEY_BACK_DAYS}-day money-back guarantee · Cancel anytime`;
 }
 
 export const ALL_STARTER_PRICE_IDS = [
@@ -212,7 +214,7 @@ export function getMonthlyEquivalent(plan: PlanSlug, interval: BillingInterval):
 }
 
 export function getPlanPeriodLabel(interval: BillingInterval): string {
-  return interval === 'annual' ? 'per year after trial' : 'per month after trial';
+  return interval === 'annual' ? 'per year' : 'per month';
 }
 
 export function getAnnualSavings(plan: PlanSlug): number {
@@ -222,5 +224,5 @@ export function getAnnualSavings(plan: PlanSlug): number {
 
 /** Marketing copy for the single plan (used by FAQ / structured data). */
 export function getStarterProComparisonAnswer(): string {
-  return `Oikaro is ${formatPlanPrice(PLAN_PRICES.starter.monthly)}/month and includes ${MONTHLY_RESEARCH_CREDITS} research credits every month. One credit runs one owner lookup (owner name, phone numbers and emails) or one CMA report. Need more? Add ${CREDIT_PACK_SIZE} credits for $${CREDIT_PACK_PRICE}; extra credits never expire. Every account starts with a 7-day free trial.`;
+  return `Oikaro is ${formatPlanPrice(PLAN_PRICES.starter.monthly)}/month and includes ${MONTHLY_RESEARCH_CREDITS} research credits every month. One credit runs one owner lookup (owner name, phone numbers and emails) or one CMA report. Need more? Add ${CREDIT_PACK_SIZE} credits for $${CREDIT_PACK_PRICE}; extra credits never expire. If it's not for you, ask for a full refund within ${MONEY_BACK_DAYS} days of your first payment.`;
 }

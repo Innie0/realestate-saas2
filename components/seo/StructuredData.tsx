@@ -50,9 +50,9 @@ export function GlobalStructuredData() {
     description: SITE_DESCRIPTION,
     offers: {
       '@type': 'Offer',
-      price: '49',
+      price: '29',
       priceCurrency: 'USD',
-      description: `${SITE_TAGLINE} — Starter plan from $49/month with 7-day free trial`,
+      description: `${SITE_TAGLINE} — $29/month with a 7-day money-back guarantee`,
     },
   };
 
