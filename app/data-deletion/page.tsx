@@ -9,7 +9,7 @@ import { createAdminClient } from '@/lib/supabase-admin';
 
 export const metadata: Metadata = {
   title: 'Data Deletion',
-  description: 'How to remove Oikaro’s access to your Facebook, Instagram, or Google accounts and delete your data.',
+  description: 'How to delete your Oikaro account and data, or ask us to remove property information about you.',
   robots: { index: true, follow: true },
 };
 
@@ -46,7 +46,7 @@ export default async function DataDeletionPage({
   const request = code ? await getRequestStatus(code) : null;
 
   return (
-    <LegalPageLayout title="Data Deletion" updated="October 28, 2026">
+    <LegalPageLayout title="Data Deletion" updated="November 29, 2026">
       {code ? (
         <section className="mb-8">
           <div className="legal-callout">
@@ -72,62 +72,62 @@ export default async function DataDeletionPage({
 
       <section className="mb-8">
         <p className={p}>
-          Oikaro is owned and operated by GreatRock LLC. You can remove Oikaro&apos;s access to your connected accounts and
-          ask us to delete your data at any time. Here is how.
+          Oikaro is owned and operated by GreatRock LLC. You can delete your account and data at any time. Here is how.
         </p>
       </section>
 
       <section className="mb-8">
-        <h2 className={h2}>Remove Facebook &amp; Instagram (Meta) data</h2>
+        <h2 className={h2}>Delete your Oikaro account</h2>
         <ol className={ol}>
           <li>
-            In Oikaro, open the <strong>Ads</strong> page and click <strong>Disconnect</strong> next to Meta. This deletes
-            the access token we stored right away, and Oikaro can no longer see or change your ads.
+            Sign in and open <strong>Plan &amp; Credits</strong> from the sidebar.
           </li>
           <li>
-            In Facebook, go to <strong>Settings &amp; privacy</strong>, then <strong>Settings</strong>, then{' '}
-            <strong>Business integrations</strong>, select <strong>Oikaro</strong>, and click <strong>Remove</strong>.
-          </li>
-          <li>
-            To delete everything else we stored from Meta (your Meta user ID and name, ad account details, campaign IDs, and
-            ad results), email <a href={`mailto:${SUPPORT_EMAIL}`} className={link}>{SUPPORT_EMAIL}</a> from the email
-            address on your Oikaro account with the subject <strong>&quot;Meta data deletion&quot;</strong>.
+            Scroll to <strong>Danger zone</strong>, click <strong>Delete account</strong>, type <strong>DELETE</strong>{' '}
+            to confirm, and confirm the deletion.
           </li>
         </ol>
         <p className={p}>
-          We will delete that data within 30 days and reply to confirm when it is done. Ads that are already running in your
-          Meta ad account stay in your account; you can pause or delete them in Meta Ads Manager.
+          This cancels any active subscription and permanently deletes your account, your saved search results and your
+          credit history right away. Unused credits are forfeited. We keep only billing records we are required to keep by
+          law. Recent searches saved in your browser stay on your device until you clear your browser data.
+        </p>
+        <p className={p}>
+          Can&apos;t sign in? Email <a href={`mailto:${SUPPORT_EMAIL}`} className={link}>{SUPPORT_EMAIL}</a> from the
+          email address on your account with the subject <strong>&quot;Delete my account&quot;</strong>, and we will
+          delete it within 30 days and confirm by email.
         </p>
       </section>
 
       <section className="mb-8">
-        <h2 className={h2}>Remove Google data</h2>
-        <ol className={ol}>
-          <li>
-            In Oikaro, disconnect <strong>Google Ads</strong> from the Ads page and <strong>Google Calendar</strong> from the
-            Calendar page.
-          </li>
-          <li>
-            Remove Oikaro at{' '}
-            <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer" className={link}>
-              myaccount.google.com/connections
-            </a>
-            .
-          </li>
-          <li>
-            To delete stored Google data, email <a href={`mailto:${SUPPORT_EMAIL}`} className={link}>{SUPPORT_EMAIL}</a>{' '}
-            with the subject <strong>&quot;Google data deletion&quot;</strong>.
-          </li>
-        </ol>
+        <h2 className={h2}>Remove Google sign-in</h2>
+        <p className={p}>
+          If you signed in with Google, you can also remove Oikaro&apos;s access at{' '}
+          <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer" className={link}>
+            myaccount.google.com/connections
+          </a>
+          . Oikaro only receives your name, email and profile picture from Google.
+        </p>
       </section>
 
       <section className="mb-8">
-        <h2 className={h2}>Delete your whole Oikaro account</h2>
+        <h2 className={h2}>Facebook &amp; Instagram</h2>
         <p className={p}>
-          Email <a href={`mailto:${SUPPORT_EMAIL}`} className={link}>{SUPPORT_EMAIL}</a> from the email address on your
-          account with the subject <strong>&quot;Delete my account&quot;</strong>. We delete your account and its data within
-          30 days, as described in our <Link href="/privacy" className={link}>Privacy Policy</Link>. Backup copies are
-          removed within 90 days.
+          Oikaro no longer connects to Facebook or Instagram accounts. If you connected one in the past and want any data
+          we received from Meta deleted, email{' '}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className={link}>{SUPPORT_EMAIL}</a> with the subject{' '}
+          <strong>&quot;Meta data deletion&quot;</strong>. We will delete it within 30 days and confirm. You can also remove
+          Oikaro under <strong>Settings &amp; privacy → Settings → Business integrations</strong> in Facebook.
+        </p>
+      </section>
+
+      <section className="mb-8">
+        <h2 className={h2}>Your information as a property owner</h2>
+        <p className={p}>
+          If your name or contact information appeared in an Oikaro property search and you want it removed from our
+          systems, email <a href={`mailto:${SUPPORT_EMAIL}`} className={link}>{SUPPORT_EMAIL}</a> with the property
+          address. We will remove any copies we hold and tell you how to opt out with the data providers it came from. See
+          our <Link href="/privacy" className={link}>Privacy Policy</Link> for details.
         </p>
       </section>
     </LegalPageLayout>
